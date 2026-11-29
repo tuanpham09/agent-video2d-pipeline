@@ -183,7 +183,7 @@ class Stage:
             if spec.get(a):
                 tag = set_attr_on_tag(tag, f"data-{a}", spec[a])
         svg = svg[: m.start()] + tag + svg[m.end():]
-        self.parts.append((st["y"], 1, place_svg(svg, st["x"] - 260 * s, st["y"] - 580 * s, 520 * s, 600 * s)))
+        self.parts.append((st["y"], 1, place_svg(svg, st["x"] - 260 * s, st["y"] - 580 * s, 520 * s, 600 * s, f'{self.sid}-{cid}-pos')))
         self.chars[cid] = {"x": st["x"], "y": st["y"], "s": s, "mouth": bool(spec.get("mouth")), "id": f"{self.sid}-{cid}"}
 
     def hand_pos(self, cid: str, side: str) -> tuple[float, float]:
@@ -712,10 +712,10 @@ def build_shot_js(st: Stage, dur: float, abs0: float, ctx: Ctx) -> str:
             x_new = tgt["x"] - 260 * c["s"]
             k = max(1, round(d / 0.5))
             out.append(f'tl.set("#{c["id"]}", {{attr: {{"data-gaze": {js(gaze_toward(tracks[cid].x_at(t), tgt["x"]))}}}}}, {t:.2f});')
-            out.append(f'tl.to("#{c["id"]}", {{attr: {{x: {x_new:.1f}}}, duration: {d:.2f}, ease: "power1.inOut"}}, {t:.2f});')
+            out.append(f'tl.to("#{c["id"]}-pos", {{attr: {{x: {x_new:.1f}}}, duration: {d:.2f}, ease: "power1.inOut"}}, {t:.2f});')
             # bước nhẹ: bob 3 px (chạy: 6 px), 2k nhịp đều (kết thúc đúng cao độ ban đầu)
             bob = 6 if mv.get("gait") == "run" else 3
-            out.append(f'tl.to("#{c["id"]}", {{attr: {{y: "-={bob}"}}, duration: {d / (2 * k):.3f}, repeat: {2 * k - 1}, yoyo: true, ease: "sine.inOut"}}, {t:.2f});')
+            out.append(f'tl.to("#{c["id"]}-pos", {{attr: {{y: "-={bob}"}}, duration: {d / (2 * k):.3f}, repeat: {2 * k - 1}, yoyo: true, ease: "sine.inOut"}}, {t:.2f});')
             # bước chân: đổi walk-a/walk-b ~0.3 s/nhịp trong lúc đi, kết thúc về idle (R5.4, R11.3)
             gait = mv.get("gait", "walk")
             if gait not in ("walk", "run"):

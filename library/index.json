@@ -2389,6 +2389,54 @@
         "nhà tranh",
         "nhà nghèo"
       ]
+    },
+    {
+      "id": "door",
+      "kind": "prop",
+      "file": "props/door.svg",
+      "description": "Cửa gỗ một cánh, bản lề trái: đóng, hé, nửa, mở",
+      "size": [
+        260,
+        560
+      ],
+      "anchor": "bottom-center",
+      "states": [
+        "closed",
+        "crack",
+        "half",
+        "open"
+      ],
+      "default_state": "closed",
+      "tags": [
+        "door",
+        "interior",
+        "horror",
+        "vn-rural"
+      ],
+      "scene_s": 0.9,
+      "palettes": [
+        "base"
+      ],
+      "parts": {},
+      "version": 2,
+      "sha256": "d082b4aad56ce3f77691a5bc246e9441efff1822a7ff595ba03966e5b91234ef",
+      "keywords": [
+        "cửa",
+        "mở cửa",
+        "cánh cửa",
+        "cửa gỗ",
+        "cửa chính",
+        "cửa buồng"
+      ],
+      "sfx": {
+        "substitute": true,
+        "touch": "sfx/ambience/foley/foley-wood-touch.wav",
+        "state": {
+          "crack": "sfx/ambience/foley/foley-wood-slide.wav",
+          "half": "sfx/ambience/foley/foley-wood-slide.wav",
+          "open": "sfx/ambience/foley/foley-wood-touch.wav"
+        }
+      }
     }
   ]
 }

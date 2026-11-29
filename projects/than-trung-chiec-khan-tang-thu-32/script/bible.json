@@ -647,6 +647,20 @@
         "loc_hien_nha"
       ],
       "note": "cuộc gọi video với Chú Hai ở Đức"
+    },
+    {
+      "id": "door",
+      "lib": "door",
+      "states": [
+        "closed",
+        "crack",
+        "half",
+        "open"
+      ],
+      "locations": [
+        "loc_gian_tho"
+      ],
+      "note": "cửa chính gian thờ (bên phải); mở bằng chuỗi trạng thái closed→crack→half→open"
     }
   ]
 }
