@@ -42,6 +42,9 @@ from build_rig import POSES  # noqa: E402
 
 W, H = 1920, 1080
 ZOOM = {"wide": 1.0, "medium": 1.6, "close": 2.4, "macro": 3.2, "ots": 1.8}
+# 2.5D giả 3D (lớp nền xa/giữa/gần chuyển động lệch nhau khi camera chạy). p = hệ số lệch so với thế giới: <1 xa (trượt chậm), >1 gần (trượt nhanh), 1 = đứng yên theo thế giới.
+PARALLAX_P = {"far": 0.7, "near": 1.35}
+DEPTH_CAMERAS = ("dolly_in", "dolly_out", "truck_l", "truck_r")  # camera mới: tự bật parallax; camera cũ chỉ bật khi shot khai parallax: on|front
 GSAP_SRC = "https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"
 MOUTH_PATTERN = ["half", "open", "half", "round", "open", "half"]
 
@@ -104,6 +107,10 @@ class Stage:
         self.props: dict[str, dict] = {}
         self.prop_ids: dict[str, str] = {}
         self.light_id = ""
+        self.light_ids: list[str] = []   # bối cảnh có thể có hai bản (lớp gần che nhân vật): đổi ánh sáng cả hai
+        self.fg_svg = ""
+        self.far_overscan = 1.0
+        self.parallax = shot.get("parallax") or ("on" if shot.get("camera") in DEPTH_CAMERAS else "off")
         self.loc = ctx.loc_entry(shot["location"])
         self.n = 0
 
@@ -115,7 +122,18 @@ class Stage:
         lib_id = self.ctx.bible_loc[self.shot["location"]]["lib"]
         svg = strip_prolog((self.ctx.proj / "assets" / "bg" / f"{lib_id}.svg").read_text(encoding="utf-8"))
         svg = prefix_ids(svg, f"{self.sid}-bg-")
+        raw = svg
         svg, self.light_id = tag_with_attr(svg, "data-light", f"{self.sid}-light", self.shot["light"])
+        self.light_ids = [self.light_id]
+        if self.parallax == "front":  # lớp gần vẽ SAU nhân vật để che nhân vật (bản thứ hai chỉ hiện .layer-near)
+            fid = f"{self.sid}-fglight"
+            fsvg = prefix_ids(raw, f"{self.sid}-fg-")
+            fsvg, _ = tag_with_attr(fsvg, "data-light", fid, self.shot["light"])
+            hide = (f"#{fid} *{{visibility:hidden}} #{fid} .layer-near, #{fid} .layer-near *{{visibility:visible}}")
+            fsvg = fsvg.replace("</svg>", f"<style>{hide}</style></svg>", 1)
+            self.fg_svg = place_svg(fsvg, 0, 0, W, H)
+            self.light_ids.append(fid)
+            svg = svg.replace("</svg>", f"<style>#{self.light_id} .layer-near{{display:none}}</style></svg>", 1)
         return place_svg(svg, 0, 0, W, H)
 
     def resolve(self, spec: dict) -> tuple[float, float]:
@@ -431,6 +449,12 @@ class Stage:
             z0, z1 = z * 1.12, z
         elif cam in ("pan_l", "pan_r"):
             shift = 70 if cam == "pan_r" else -70
+        elif cam == "dolly_in":
+            z1 = z * 1.25
+        elif cam == "dolly_out":
+            z0 = z * 1.25
+        elif cam in ("truck_l", "truck_r"):
+            shift = 180 if cam == "truck_r" else -180
 
         def vb(zz: float, dx: float) -> str:
             w, h = W / zz, H / zz
@@ -439,12 +463,51 @@ class Stage:
             return f"{x:.1f} {y:.1f} {w:.1f} {h:.1f}"
         return vb(z0, -shift), vb(z1, shift)
 
+    def layer_js(self, dur: float) -> list[str]:
+        """Parallax: lớp xa trượt chậm, lớp gần trượt nhanh, theo đúng chuyển động viewBox của camera (cùng thời lượng, ease none).
+        Biến đổi của lớp = tịnh tiến d=(c(t)-c0)(1-p) rồi co/giãn s=(z(t)/z0)^(p-1) quanh tâm camera c(t); đầu shot là phép đồng nhất.
+        Lớp xa được phóng nhẹ (far_overscan, tính theo shot) để không lộ mép."""
+        if self.parallax == "off":
+            return []
+        v0, v1 = (tuple(float(x) for x in v.split()) for v in self.camera())
+        c0, c1 = (v0[0] + v0[2] / 2, v0[1] + v0[3] / 2), (v1[0] + v1[2] / 2, v1[1] + v1[3] / 2)
+        z0, z1 = W / v0[2], W / v1[2]
+        strength = float(self.shot.get("parallax_strength", 1.0))
+
+        def params(p: float, o: float, c, z):
+            s = (z / z0) ** (p - 1)
+            return (c[0] * (1 - s) + s * (1 - o) * W / 2 + (c[0] - c0[0]) * (1 - p),
+                    c[1] * (1 - s) + s * (1 - o) * H / 2 + (c[1] - c0[1]) * (1 - p), s * o)
+        out = []
+        for layer, p0 in PARALLAX_P.items():
+            p = 1 + (p0 - 1) * strength
+            o = 1.0
+            if True:  # tìm hệ số phóng nhỏ nhất để lớp (xa lẫn gần: gần là vignette/dải bóng toàn khung) luôn phủ kín khung nhìn (mô phỏng đúng phép nội suy tuyến tính của GSAP)
+                for k in range(0, 61):
+                    o = 1 + k / 100
+                    a, b = params(p, o, c0, z0), params(p, o, c1, z1)
+                    ok = True
+                    for u in (0, .25, .5, .75, 1):
+                        tx, ty, kk = (a[i] + (b[i] - a[i]) * u for i in range(3))
+                        vx, vy, vw, vh = (v0[i] + (v1[i] - v0[i]) * u for i in range(4))
+                        if tx > vx + 0.5 or ty > vy + 0.5 or tx + kk * W < vx + vw - 0.5 or ty + kk * H < vy + vh - 0.5:
+                            ok = False
+                    if ok:
+                        break
+                if layer == "far":
+                    self.far_overscan = o
+            a, b = params(p, o, c0, z0), params(p, o, c1, z1)
+            sel = f"#{self.light_ids[-1] if layer == 'near' else self.light_ids[0]} .layer-{layer}"
+            out.append(f'tl.fromTo("{sel}", {{x: {a[0]:.2f}, y: {a[1]:.2f}, scale: {a[2]:.4f}, svgOrigin: "0 0"}}, '
+                       f'{{x: {b[0]:.2f}, y: {b[1]:.2f}, scale: {b[2]:.4f}, duration: {dur:.3f}, ease: "none"}}, 0);')
+        return out
+
     def svg(self) -> str:
         self.parts.sort(key=lambda p: (p[0], p[1]))
         v0, _ = self.camera()
         body = "".join(p[2] for p in self.parts)
         return (f'<svg id="{self.sid}-stage" xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
-                f'viewBox="{v0}" data-layout-allow-overflow>{self.scene_svg}{body}</svg>')
+                f'viewBox="{v0}" data-layout-allow-overflow>{self.scene_svg}{body}{self.fg_svg}</svg>')
 
 
 class Ctx:
@@ -543,6 +606,7 @@ def build_shot_js(st: Stage, dur: float, abs0: float, ctx: Ctx) -> str:
     sid, out = st.sid, []
     v0, v1 = st.camera()
     out.append(f'tl.fromTo("#{sid}-stage", {{attr: {{viewBox: {js(v0)}}}}}, {{attr: {{viewBox: {js(v1)}}}, duration: {dur:.3f}, ease: "none"}}, 0);')
+    out.extend(st.layer_js(dur))
     for cid, c in st.chars.items():
         idle = ctx.chars[cid].get("idle", {})
         half = float(idle.get("breath_s", 3.6)) / 2
@@ -628,7 +692,8 @@ def build_shot_js(st: Stage, dur: float, abs0: float, ctx: Ctx) -> str:
     for t, b in beats:
         for target, val in (b.get("set") or {}).items():
             if target == "light":
-                out.append(f'tl.set("#{st.light_id}", {{attr: {{"data-light": {js(val)}}}}}, {t:.2f});')
+                for lid in st.light_ids:
+                    out.append(f'tl.set("#{lid}", {{attr: {{"data-light": {js(val)}}}}}, {t:.2f});')
             elif target.startswith("prop:"):
                 out.append(f'tl.set("#{st.prop_ids[target[5:]]}", {{attr: {{"data-state": {js(val)}}}}}, {t:.2f});')
             elif target in st.chars:

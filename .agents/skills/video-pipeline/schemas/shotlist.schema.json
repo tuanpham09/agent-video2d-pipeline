@@ -66,11 +66,15 @@
           },
           "camera": {
             "enum": [
+              "dolly_in",
+              "dolly_out",
               "pan_l",
               "pan_r",
               "pull_out",
               "push_in",
-              "static"
+              "static",
+              "truck_l",
+              "truck_r"
             ]
           },
           "light": {
@@ -235,14 +239,32 @@
                 "reach": {
                   "type": "object",
                   "description": "Tay với tới đích bằng IK 2 khúc (ik.py). to = {prop}|{char,hand}|{x,y}; side l|r (mặc định: phía đích); dur, hold, release_dur (s). Chỉ stance stand|sit, view front.",
-                  "required": ["char", "to"],
+                  "required": [
+                    "char",
+                    "to"
+                  ],
                   "properties": {
-                    "char": {"type": "string"},
-                    "side": {"enum": ["l", "r"]},
-                    "to": {"type": "object"},
-                    "dur": {"type": "number"},
-                    "hold": {"type": "number"},
-                    "release_dur": {"type": "number"}
+                    "char": {
+                      "type": "string"
+                    },
+                    "side": {
+                      "enum": [
+                        "l",
+                        "r"
+                      ]
+                    },
+                    "to": {
+                      "type": "object"
+                    },
+                    "dur": {
+                      "type": "number"
+                    },
+                    "hold": {
+                      "type": "number"
+                    },
+                    "release_dur": {
+                      "type": "number"
+                    }
                   }
                 },
                 "move": {
@@ -362,6 +384,20 @@
                 }
               }
             }
+          },
+          "parallax": {
+            "enum": [
+              "off",
+              "on",
+              "front"
+            ],
+            "description": "2.5D: on = lớp nền xa/gần trượt lệch khi camera chạy; front = thêm lớp gần vẽ sau nhân vật (che nhân vật). Mặc định on cho camera dolly_*/truck_*, off cho camera cũ."
+          },
+          "parallax_strength": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2.5,
+            "description": "nhân độ lệch parallax (mặc định 1)"
           }
         }
       }

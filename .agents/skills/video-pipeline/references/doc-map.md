@@ -15,6 +15,7 @@
 | 3e | `.agents/skills/video-pipeline/references/script-continuity-guide.md` | Viết kịch bản có bối cảnh/hành trình/logic: `setting`, `cast`, `staging`, `connects`, quy trình, mã SL1–SL11, ví dụ than-trung, chưa kiểm |
 | 3f | `.agents/skills/video-pipeline/references/script-drama-guide.md` | Kịch bản kịch tính, giữ chân, gài mở–đóng (loops/rules/ledger/rebirth/motives/beat/tension), 5 khung thể loại (cầu cơ, thù + thầy, bùa yêu, trùng sinh trả thù, nhà chồng bóc lột), thiếu gì để làm 2D, mã DR1–DR12, nguồn và phần chưa kiểm |
 | 3g | `.agents/skills/video-pipeline/references/script-review-protocol.md` | Review kịch bản độc lập bằng agent khác: gói mù, 3 lens, merge, giới hạn |
+| 3h | `.agents/skills/video-pipeline/references/2.5d-parallax-guide.md` | Nền nhiều lớp + nhân vật 2D (giả 3D rẻ): camera `dolly_*`/`truck_*`, `parallax`, toán lớp, giới hạn, cách kiểm |
 | 4 | `.agents/skills/video-pipeline/references/2d-animation-doctrine.md` | Kỹ thuật diễn xuất, rig, SFX, checklist HyperFrames. |
 | 5 | `library/README.md` | Chuẩn asset dùng chung, cách `use`/`promote`. |
 | 6 | `HANDOFF.md` | Việc đang dở, trạng thái thực tế của phiên trước. |

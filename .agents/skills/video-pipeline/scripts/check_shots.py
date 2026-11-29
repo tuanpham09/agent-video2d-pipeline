@@ -60,6 +60,7 @@ if hasattr(sys.stdout, "reconfigure"):
 SFX_TOLERANCE = 0.15
 EPS = 0.05
 BEAT_LEAD = 0.6  # beat được phép đi trước thoại tối đa chừng này (anticipation)
+CAMERAS = {"static", "push_in", "pull_out", "pan_l", "pan_r", "dolly_in", "dolly_out", "truck_l", "truck_r"}
 SIZES = {"wide", "medium", "close", "macro", "ots"}
 
 
@@ -469,6 +470,16 @@ def main() -> int:
                 errors.append(f"{sid}: ánh sáng '{light}' không thuộc light_states của {loc}")
         if shot.get("size") not in SIZES:
             errors.append(f"{sid}: size '{shot.get('size')}' không hợp lệ ({'/'.join(sorted(SIZES))})")
+        cam = shot.get("camera")
+        if cam is not None and cam not in CAMERAS:
+            errors.append(f"{sid}: camera '{cam}' không hợp lệ ({'/'.join(sorted(CAMERAS))})")
+        if shot.get("parallax") not in (None, "off", "on", "front"):
+            errors.append(f"{sid}: parallax '{shot.get('parallax')}' không hợp lệ (off/on/front)")
+        ps = shot.get("parallax_strength")
+        if ps is not None and not (isinstance(ps, (int, float)) and 0 <= ps <= 2.5):
+            errors.append(f"{sid}: parallax_strength phải trong 0–2.5")
+        if cam in ("truck_l", "truck_r", "pan_l", "pan_r") and shot.get("size") == "wide":
+            warnings.append(f"{sid}: {cam} trên cỡ `wide` — viewBox bị kẹp ở mép khung nên không trượt được; dùng dolly_in/dolly_out hoặc cỡ khác")
         for c in shot.get("characters", []):
             if c.get("id") not in chars:
                 errors.append(f"{sid}: nhân vật '{c.get('id')}' không có trong bible")

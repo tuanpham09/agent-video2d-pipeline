@@ -49,7 +49,7 @@ Bổ sung cho `shotlist-guide.md` (cấu trúc shot, beat), `props-and-interacti
 `focus` chọn điểm ống kính nhìn vào: `<id nhân vật>`, `prop:<id bible>`, `slot:<tên>`. Với `wide`, camera chỉ nghiêng nhẹ về tiêu điểm (35% ngang, 20% dọc) chứ không dịch hết.
 
 ### 3.2 Chuyển động camera [đọc code]
-`static` giữ nguyên · `push_in` zoom vào 12% suốt shot · `pull_out` lùi ra 12% · `pan_l`/`pan_r` trượt ±70 px (đơn vị khung 1920×1080). Mọi chuyển động chạy **đều suốt shot**; chưa có đường cong gia tốc, đẩy nhanh ở cuối, hay hai chuyển động nối nhau.
+`static` giữ nguyên · `push_in` zoom vào 12% suốt shot · `pull_out` lùi ra 12% · `pan_l`/`pan_r` trượt ±70 px (đơn vị khung 1920×1080). `dolly_in`/`dolly_out` lia vào/ra có thị sai, `truck_l`/`truck_r` trượt ngang có thị sai (cần `parallax: on|front`, chi tiết `2.5d-parallax-guide.md`). Mọi chuyển động chạy **đều suốt shot**; chưa có đường cong gia tốc, đẩy nhanh ở cuối, hay hai chuyển động nối nhau.
 
 ### 3.3 Chọn góc theo mục đích [khuyến nghị, từ `craft-playbook.md`; mục dấu ✔ đã xem lại]
 | Mục đích | Cỡ + camera | Ghi chú |

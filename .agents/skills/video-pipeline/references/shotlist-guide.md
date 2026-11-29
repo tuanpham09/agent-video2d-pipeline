@@ -30,7 +30,8 @@ Ví dụ `visual` đủ 5 thành phần (S01_L07 của project mẫu, viết g�
 | `id`, `line_ids` | `SH008`, `["S01_L07"]` | `line_id` trong beat phải thuộc `line_ids` |
 | `kind` | `speaker` · `cutaway` · `insert` · `establishing` | Người kể không lên hình → dùng `cutaway`/`insert`/`establishing` |
 | `size` | `wide` · `medium` · `close` · `macro` | |
-| `camera` | `static` · `push_in` · `pull_out` · `pan_l` · `pan_r` | `push_in` dồn cảm xúc; `pull_out` cô lập; `static` sau cú sốc |
+| `camera` | `static` · `push_in` · `pull_out` · `pan_l` · `pan_r` · `dolly_in` · `dolly_out` · `truck_l` · `truck_r` | `push_in` dồn cảm xúc; `pull_out` cô lập; `static` sau cú sốc; `dolly_*`/`truck_*` là máy chạy có thị sai (xem `2.5d-parallax-guide.md`) |
+| `parallax` / `parallax_strength` | `off` (mặc định) · `on` · `front`; 0–2.5 | bật lớp giả 3D: lớp xa/gần của bối cảnh trượt khác tốc độ. `front` vẽ thêm lớp gần phía trước nhân vật |
 | `focus` | `<nhân vật>` · `prop:<id>` · `slot:<tên>` | Phải trỏ tới thứ có thật trong shot [gate E11] |
 | `location`, `light` | id bối cảnh; `warm` · `dark` · `red_flash` · `dawn` | Đổi ánh sáng bằng `set.light`, không chỉnh tay |
 | `characters[]` | `id`, `at` (`L`/`C`/`R`), `stance`, `emotion`, `gaze`, `pose`, `view`, `mouth` | Trạng thái đầu shot. Mọi giá trị phải có trong `<id>.rig.json` [gate E9/E13]. Nhân vật nói: `mouth: true` [gate E4] |
