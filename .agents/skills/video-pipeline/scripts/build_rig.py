@@ -12,7 +12,8 @@ Một rig = một file SVG tự chứa, nhóm có tên + CSS điều khiển b�
                           data-stance="stand" data-gaze="center" data-blink="0" data-khan="on">
 
   data-emotion  emotion_vocab của bible (calm, focused, worried, afraid, shocked,
-                dread, sad, grief, angry, suspicious, relieved)
+                dread, sad, grief, angry, suspicious, relieved;
+                bộ drama: contempt, smug, crying, humiliated, resolute, pleading, furious)
   data-mouth    auto | closed | half | open | round   (auto = theo cảm xúc)
   data-pose     idle | clasp | point-l | reach-l | raise-both
   data-stance   stand | sit | kneel | lay | stagger[-r] | tilt[-r] | lie[-r]   (quỳ, lạy, loạng choạng, nghiêng đổ, nằm/ngất)
@@ -73,6 +74,14 @@ EMOTIONS = {
     "angry": dict(byl=3, byr=3, br=-18, lid=0.2, ps=0.9, es=1.0, shade=0.0, tear=0, mouth="closed", mc=-1.3, gx=0),
     "suspicious": dict(byl=-9, byr=3, br=-4, lid=0.34, ps=1.0, es=1.0, shade=0.0, tear=0, mouth="closed", mc=-0.3, gx=6),
     "relieved": dict(byl=-4, byr=-4, br=8, lid=0.3, ps=1.0, es=1.0, shade=0.0, tear=0, mouth="closed", mc=1.7, gx=0),
+    # --- bộ cảm xúc drama (cẩu huyết), thêm 2026-11-29; chỉ thêm, không đổi cảm xúc cũ. `mk` = nghiêng đường miệng (độ), chỉ có ở cảm xúc mới.
+    "contempt": dict(byl=-10, byr=4, br=-6, lid=0.4, ps=1.0, es=1.0, shade=0.0, tear=0, mouth="closed", mc=-0.9, gx=0, mk=11),
+    "smug": dict(byl=-5, byr=-1, br=-4, lid=0.32, ps=1.0, es=1.0, shade=0.0, tear=0, mouth="closed", mc=1.5, gx=0, mk=-9),
+    "crying": dict(byl=-4, byr=-4, br=22, lid=0.62, ps=1.0, es=1.0, shade=0.0, tear=1, mouth="open", mc=0.0, gx=0),
+    "humiliated": dict(byl=-3, byr=-3, br=16, lid=0.5, ps=0.9, es=1.0, shade=0.07, tear=0.5, mouth="closed", mc=-0.7, gx=0),
+    "resolute": dict(byl=4, byr=4, br=-5, lid=0.24, ps=0.8, es=1.0, shade=0.06, tear=0, mouth="closed", mc=-0.1, gx=0),
+    "pleading": dict(byl=-7, byr=-7, br=24, lid=0.05, ps=1.25, es=1.06, shade=0.0, tear=0.4, mouth="half", mc=0.0, gx=0),
+    "furious": dict(byl=5, byr=5, br=-26, lid=0.3, ps=0.7, es=1.0, shade=0.04, tear=0, mouth="open", mc=0.0, gx=0),
 }
 
 # (góc cánh trên, góc cẳng tay) cho [arm-l, arm-r]; arm-r là ảnh gương của arm-l
@@ -571,6 +580,8 @@ class Rig:
                 f"--es:{e['es']};--shade:{e['shade']};--tear:{e['tear']};--mc:{e['mc']};--gx:{e['gx']}px}}"
             )
             lines.append(f"{sel}[data-mouth='auto'] .m-{e['mouth']}{{display:inline}}")
+            if e.get("mk"):  # nhếch mép/khinh: nghiêng đường miệng quanh tâm (chỉ khi data-mouth=closed hoặc auto)
+                lines.append(f"{sel} .m-closed{{transform:scaleY(var(--mc,.9)) rotate({e['mk']}deg)}}")
         for m in ("closed", "half", "open", "round"):
             lines.append(f"{r}[data-mouth='{m}'] .m-{m}{{display:inline}}")
         # blink phải thắng --lid của mọi cảm xúc: selector đặc hiệu hơn (2 thuộc tính) và đặt sau

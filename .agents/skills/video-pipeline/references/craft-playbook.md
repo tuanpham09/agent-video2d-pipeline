@@ -35,6 +35,7 @@ làm  →  render ra PNG  →  MỞ ẢNH XEM  →  so với mẫu vàng/checkli
 3. `build_rig.py --bible … --out projects/<slug>/assets/rig --script projects/<slug>/script/script.json` → phải **0 tổ hợp tràn khung**, id/giọng khớp script.
 4. **Mở** `assets/rig/sheets/<id>.png` (pose sheet) và `sheets/lineup.png`. Kiểm bằng mắt:
    - Đủ 11 cảm xúc (`calm focused worried afraid shocked dread sad grief angry suspicious relieved`) và **mỗi cái nhìn khác nhau** ở cỡ nhỏ; mắt/mày/miệng đọc được.
+   - Bộ cảm xúc **drama** (thêm 2026-11-29): `contempt smug crying humiliated resolute pleading furious`; chỉ khai trong `emotion_vocab` khi truyện cần. Nhìn ở cỡ nhỏ: `crying/contempt/smug/furious/pleading` phân biệt tốt; `resolute` gần `calm`, `humiliated` gần `sad` (khác ở mí rủ, nước mắt mờ, bóng mặt nhẹ). Dùng kèm `gaze: down` cho nhục nhã. `contempt`/`smug` nghiêng miệng chỉ khi miệng `closed`/`auto`: khi lip-sync mở miệng thì dáng nhếch mất.
    - Pose `idle clasp point-l reach-l raise-both`, `stance stand|sit`, `gaze center|left|right|up|down`, `khan on|off`: tay không xuyên thân, không cụt, không lìa khớp.
    - **Silhouette nhận ra được** từng nhân vật khi tô đen (tóc/khăn/râu/dáng khác nhau). Hai nhân vật chính trong cùng cảnh không được trông na ná.
    - Tỉ lệ khớp archetype (`head_scale` cho trẻ). Chân ở `(260,580)`, khung rig `0 0 520 600`.
