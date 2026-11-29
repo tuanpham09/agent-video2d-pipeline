@@ -21,6 +21,11 @@ Mã lỗi:
   DR8  loop `mystery`: cần ≥2 `clues` (công bằng với người xem), mọi clue đứng trước payoff
   DR9  cảnh (trừ cảnh 1) thiếu `causes` (cảnh/loop gây ra nó) hoặc trỏ tới cảnh đứng sau (nhân quả ngược)   [cảnh báo]
   DR10 motives: nhân vật ∉ bible, thiếu want/obstacle, hoặc không có cặp (nhân vật chính, đối trọng)
+  DR11 `ledger` (sổ nợ – trả, cho thể loại trả thù/nhà chồng/melodrama): mỗi oan khuất {culprit, wrong, payback}: culprit ∈ bible, payback đứng sau wrong,
+       không trả = lỗi (trừ tối đa 1 `open`); thể loại nợ–trả cần ≥3 khoản; cảnh báo nếu không khoản nào có `cost` (cái giá người trả thù phải trả)
+  DR12 `rebirth` (genre rebirth_revenge): có `at` (khoảnh khắc trùng sinh) và ≥1 `knowledge` (điều biết trước) với used_at đứng sau `at`, learned_in đứng trước `at`;
+       cảnh báo nếu mọi lợi thế biết-trước đều thành công (không có `fails_at`: biết hết thì hết căng) hoặc không có cảnh `timeline_reset` sau `at`
+  Tension pattern `sawtooth` (nhiều chu kỳ bị ép → lật ngược): ≥3 đỉnh, có ≥2 lần tụt ≥2 điểm giữa các đỉnh, đỉnh 1/3 cuối cao hơn đỉnh 1/3 đầu ≥2
 
 Dùng (từ gốc repo):
   python .agents/skills/video-pipeline/scripts/check_script_drama.py --project projects/<slug> [--strict] [--json]
@@ -38,8 +43,9 @@ from pathlib import Path
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-GENRES = {"ghost_ritual", "feud_curse", "love_charm", "mystery", "other"}
-PATTERNS = {"escalating_peaks", "slow_burn"}
+GENRES = {"ghost_ritual", "feud_curse", "love_charm", "mystery", "rebirth_revenge", "in_law_abuse", "melodrama", "other"}
+LEDGER_GENRES = {"rebirth_revenge", "in_law_abuse", "melodrama"}  # thể loại "nợ – trả": bắt buộc sổ nợ (ledger)
+PATTERNS = {"escalating_peaks", "slow_burn", "sawtooth"}
 LOOP_TYPES = {"clue", "object", "rule", "promise", "mystery", "red_herring", "line"}
 BEATS = ["hook", "setup", "warning", "inciting", "first_disaster", "point_of_no_return", "debate", "plan", "midpoint",
          "escalation", "lowest", "climax", "reveal", "resolution", "aftermath"]
@@ -94,6 +100,8 @@ class Gate:
         self.header(d)
         events = self.loops(d)
         events |= self.rules(d)
+        events |= self.ledger(d)
+        events |= self.rebirth(d)
         self.scene_blocks(d, events)
         self.motives(d)
         self.hook(d)
@@ -305,6 +313,13 @@ class Gate:
         pat = (d or {}).get("tension_pattern")
         if pat == "escalating_peaks" and max(tail) - max(head) < 2:
             self.err("DR6", f"escalating_peaks: đỉnh 1/3 cuối ({max(tail):g}) phải cao hơn đỉnh 1/3 đầu ({max(head):g}) ≥2")
+        if pat == "sawtooth":
+            peaks = [i for i, v in enumerate(tens) if (i == 0 or v >= tens[i - 1]) and (i == len(tens) - 1 or v > tens[i + 1])]
+            drops = sum(1 for a, b in zip(peaks, peaks[1:]) if tens[a] - min(tens[a:b + 1]) >= 2)
+            if len(peaks) < 3 or drops < 2:
+                self.err("DR6", f"sawtooth: cần ≥3 đỉnh và ≥2 lần tụt ≥2 điểm giữa các đỉnh (chu kỳ bị ép → lật ngược), có {len(peaks)} đỉnh, {drops} lần tụt")
+            if max(tail) - max(head) < 2:
+                self.err("DR6", f"sawtooth: đỉnh 1/3 cuối ({max(tail):g}) phải cao hơn đỉnh 1/3 đầu ({max(head):g}) ≥2")
         if pat == "slow_burn" and sum(tail) / k - sum(head) / k < 1.5:
             self.err("DR6", "slow_burn: trung bình 1/3 cuối phải cao hơn 1/3 đầu ≥1.5")
         mp = beats_at.get("midpoint")
@@ -328,6 +343,86 @@ class Gate:
             if v == i:
                 return k
         return str(i)
+
+    # ---- DR11 ------------------------------------------------------------
+    def ledger(self, d: dict) -> set[int]:
+        events: set[int] = set()
+        led = d.get("ledger", [])
+        chars = {c.get("id") for c in self.B.get("characters", [])} if self.B else None
+        if d.get("genre") in LEDGER_GENRES and len(led) < 3:
+            self.missing("DR11", f"thể loại {d.get('genre')} cần sổ nợ–trả `ledger` ≥3 khoản (oan khuất → trả đũa), có {len(led)}")
+        opens = 0
+        for e in led:
+            eid = e.get("id", "?")
+            where = f"ledger {eid}"
+            if chars is not None and e.get("culprit") not in chars:
+                self.err("DR11", f"{where}: culprit '{e.get('culprit')}' ∉ bible.characters")
+            wr = self.ref("DR11", where + ".wrong", e.get("wrong"))
+            pb = None
+            if wr is not None:
+                events.add(wr)
+            if e.get("payback"):
+                pb = self.ref("DR11", where + ".payback", e["payback"])
+                if pb is not None:
+                    events.add(pb)
+            elif e.get("open"):
+                opens += 1
+            else:
+                self.err("DR11", f"{where}: oan khuất không được trả (không payback, không `open`)")
+            if wr is not None and pb is not None:
+                if pb <= wr:
+                    self.err("DR11", f"{where}: payback ({e['payback']}) không đứng sau wrong ({e['wrong']})")
+                elif pb - wr < 3:
+                    self.warn("DR11", f"{where}: trả đũa ngay sau {pb - wr} câu: người xem chưa kịp tức")
+        if opens > 1:
+            self.err("DR11", f"{opens} khoản ledger `open`: tối đa 1 (tease phần sau)")
+        if led and not any(str(e.get("cost", "")).strip() for e in led):
+            self.warn("DR11", "không khoản nào có `cost`: trả thù không mất gì thì phẳng; ghi cái giá người trả thù phải trả (đạo đức, tình cảm, mối quan hệ)")
+        return events
+
+    # ---- DR12 ------------------------------------------------------------
+    def rebirth(self, d: dict) -> set[int]:
+        events: set[int] = set()
+        rb = d.get("rebirth")
+        if d.get("genre") != "rebirth_revenge":
+            return events
+        if not isinstance(rb, dict):
+            self.missing("DR12", "genre rebirth_revenge cần khối `drama.rebirth` {at, knowledge[]}")
+            return events
+        at = self.ref("DR12", "rebirth.at", rb.get("at"))
+        if at is not None:
+            events.add(at)
+        ks = rb.get("knowledge", [])
+        if not ks:
+            self.err("DR12", "rebirth.knowledge rỗng: trùng sinh mà không có điều biết-trước nào thì chỉ là kể lại")
+        fails = 0
+        for k in ks:
+            where = f"knowledge {k.get('id', '?')}"
+            if not str(k.get("fact", "")).strip():
+                self.err("DR12", f"{where}: thiếu `fact`")
+            us = self.ref("DR12", where + ".used_at", k.get("used_at"))
+            if us is not None:
+                events.add(us)
+                if at is not None and us <= at:
+                    self.err("DR12", f"{where}: dùng điều biết-trước ({k['used_at']}) không đứng sau lúc trùng sinh ({rb['at']})")
+            if k.get("learned_in"):
+                li = self.ref("DR12", where + ".learned_in", k["learned_in"])
+                if li is not None and at is not None and li >= at:
+                    self.err("DR12", f"{where}: biết điều này ở {k['learned_in']} nhưng đó không phải kiếp trước (phải đứng trước {rb['at']})")
+            if k.get("fails_at"):
+                fails += 1
+                fa = self.ref("DR12", where + ".fails_at", k["fails_at"])
+                if fa is not None:
+                    events.add(fa)
+                    if us is not None and fa <= us:
+                        self.err("DR12", f"{where}: fails_at phải đứng sau used_at")
+        if ks and not fails:
+            self.warn("DR12", "mọi lợi thế biết-trước đều thành công (không `fails_at`): biết hết thì hết căng; cho một lần lợi thế sai/ bị phá (người khác cũng đổi, hiệu ứng cánh bướm)")
+        if at is not None:
+            reset_after = any((s.get("setting") or {}).get("timeline_reset") for s in self.scenes[self.scene_of[rb["at"]] + 1:])
+            if not reset_after:
+                self.warn("DR12", "không có cảnh nào sau lúc trùng sinh khai setting.timeline_reset (check_script_logic sẽ báo story_time đi lùi)")
+        return events
 
     # ---- DR10 ------------------------------------------------------------
     def motives(self, d: dict):

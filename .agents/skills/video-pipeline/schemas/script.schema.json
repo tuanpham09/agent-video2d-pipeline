@@ -182,9 +182,14 @@
                   "flashback",
                   "dream",
                   "phone",
-                  "cutaway"
+                  "cutaway",
+                  "past_life"
                 ],
                 "default": "present"
+              },
+              "timeline_reset": {
+                "type": "boolean",
+                "description": "cảnh present đầu tiên sau trùng sinh/đặt lại: story_time được phép nhỏ hơn cảnh trước, vị trí/người cầm đạo cụ xoá"
               },
               "link": {
                 "enum": [
@@ -394,13 +399,17 @@
             "feud_curse",
             "love_charm",
             "mystery",
+            "rebirth_revenge",
+            "in_law_abuse",
+            "melodrama",
             "other"
           ]
         },
         "tension_pattern": {
           "enum": [
             "escalating_peaks",
-            "slow_burn"
+            "slow_burn",
+            "sawtooth"
           ]
         },
         "rules": {
@@ -528,6 +537,90 @@
               },
               "secret": {
                 "type": "string"
+              }
+            }
+          }
+        },
+        "ledger": {
+          "type": "array",
+          "description": "sổ nợ–trả: oan khuất → trả đũa (thể loại trả thù/nhà chồng/melodrama)",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "culprit",
+              "wrong"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "culprit": {
+                "type": "string"
+              },
+              "wrong": {
+                "type": "string",
+                "description": "line id"
+              },
+              "payback": {
+                "type": "string",
+                "description": "line id"
+              },
+              "cost": {
+                "type": "string"
+              },
+              "open": {
+                "type": "boolean"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "rebirth": {
+          "type": "object",
+          "required": [
+            "at",
+            "knowledge"
+          ],
+          "properties": {
+            "at": {
+              "type": "string",
+              "description": "line id"
+            },
+            "limit": {
+              "type": "string"
+            },
+            "knowledge": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "fact",
+                  "used_at"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "fact": {
+                    "type": "string"
+                  },
+                  "learned_in": {
+                    "type": "string",
+                    "description": "line id"
+                  },
+                  "used_at": {
+                    "type": "string",
+                    "description": "line id"
+                  },
+                  "fails_at": {
+                    "type": "string",
+                    "description": "line id"
+                  }
+                }
               }
             }
           }

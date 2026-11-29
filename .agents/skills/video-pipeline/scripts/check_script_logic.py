@@ -15,7 +15,7 @@ Mã lỗi:
   SL4  nhân vật đổi địa điểm giữa hai cảnh mà không khai `from` (đi từ đâu); from ≠ chỗ cũ mà thiếu link_note
   SL5  staging sai: enter/exit không nối kề, hành động sau khi đã exit, who không có trong cast, after/line không có hoặc ngược thứ tự
   SL6  đạo cụ: cầm/đưa/đặt sai (không giữ mà đưa, người khác đang cầm, state ∉ bible.props.states), đổi người cầm giữa cảnh không có give/take
-  SL7  mốc truyện (story_time) đi lùi trong cảnh present, hoặc giờ không khớp time (cảnh báo)
+  SL7  mốc truyện (story_time) đi lùi trong cảnh present (trừ cảnh `timeline_reset` sau trùng sinh; kiếp trước dùng frame past_life), hoặc giờ không khớp time (cảnh báo)
   SL8  cast ∉ bible.characters
   SL9  (cảnh báo) shot ≥ 2 người mà có người không có hành động nào trong staging; nhân vật "biến mất" giữa hai cảnh liền nhau
   SL10 (cảnh báo, heuristic) lời có vẻ của nhân vật khác (tao/mày dưới người kể), tự xưng ngôi ba, tên riêng gõ lệch 1 ký tự
@@ -37,7 +37,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 TIMES = {"day", "night", "dawn", "dusk"}
-FRAMES = {"present", "flashback", "dream", "phone", "cutaway"}
+FRAMES = {"present", "flashback", "dream", "phone", "cutaway", "past_life"}
 LINKS = {"continuous", "later", "cut", "travel"}
 VERBS = {"enter", "exit", "move", "sit", "stand", "take", "give", "put", "set_state", "look", "react", "gesture"}
 PRESENCE = {"physical", "remote", "voice"}
@@ -186,6 +186,18 @@ class Gate:
         is_present = frame == "present"
         saved = (dict(self.hold), dict(self.pstate), dict(self.pos))  # cảnh ngoài hiện tại: kiểm staging nhưng không đổi thế giới
 
+        # trùng sinh / đặt lại dòng thời gian: cảnh present có `timeline_reset: true` bắt đầu thế giới mới (vị trí, người cầm đạo cụ xoá)
+        if st.get("timeline_reset"):
+            if frame != "present":
+                self.err("SL1", sid, "timeline_reset chỉ dùng cho cảnh frame present (cảnh sau khi trùng sinh/đặt lại)")
+            elif link != "cut":
+                self.err("SL3", sid, "cảnh timeline_reset phải link cut (thế giới bắt đầu lại)")
+            elif not st.get("link_note"):
+                self.warn("SL3", sid, "timeline_reset nên có link_note (vì sao dòng thời gian đặt lại: trùng sinh, xuyên không…)")
+            if frame == "present" and link == "cut":
+                self.last_present = None
+                self.pos.clear()
+                self.hold.clear()
         # SL3: link so với cảnh present liền trước
         lp = self.last_present
         if link in ("continuous", "later") and not lp:
@@ -203,7 +215,7 @@ class Gate:
             if link == "travel" and loc == lp["end_loc"]:
                 self.warn("SL3", sid, "link travel nhưng cùng địa điểm với cảnh trước")
             if stm is not None and lp["st"] is not None and stm < lp["st"]:
-                self.err("SL7", sid, f"story_time {st['story_time']} nhỏ hơn cảnh present trước ({lp['story_time']}); cảnh hồi tưởng phải khai frame: flashback")
+                self.err("SL7", sid, f"story_time {st['story_time']} nhỏ hơn cảnh present trước ({lp['story_time']}); cảnh hồi tưởng phải khai frame: flashback/past_life, còn trùng sinh/đặt lại thì dùng setting.timeline_reset")
         elif stm is None:
             pass
 

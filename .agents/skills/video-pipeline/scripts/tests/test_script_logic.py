@@ -100,8 +100,26 @@ def main() -> int:
     expect("_env làm việc khác set_state", run(lambda s: S(s, 0)["staging"].insert(0, {"after": "S01_L01", "who": "_env", "do": "move"})), "SL5")
     expect("moves.story_time đi lùi", run(lambda s: S(s, 1)["setting"].update(moves=[{"after": "S02_L01", "to": "ngo", "story_time": "N1 20:00"}])), "SL7")
     expect("tên gõ lặp ký tự (cảnh báo)", run(lambda s: S(s, 0)["lines"][0].update(text="Anh Lâmm đến")), "SL10", "warn")
+    expect("trùng sinh: timeline_reset cho phép story_time lùi", run(_rebirth(reset=True)), None)
+    expect("trùng sinh: lùi giờ mà không timeline_reset", run(_rebirth(reset=False)), "SL7")
+    expect("trùng sinh: reset phải link cut", run(_rebirth(reset=True, link="later")), "SL3")
+    expect("trùng sinh: reset chỉ cho frame present", run(_rebirth(reset=True, frame="flashback")), "SL1")
+    expect("trùng sinh: kiếp trước frame past_life lùi giờ được", run(_rebirth(reset=False, frame="past_life")), None)
+    expect("trùng sinh: sau reset nhân vật không cần from", run(_rebirth(reset=True, loc="nha", cast_from=False)), None)
     print("OK" if not FAILS else f"FAIL: {len(FAILS)} ca ({', '.join(FAILS)})")
     return 0 if not FAILS else 1
+
+
+def _rebirth(reset, link="cut", frame="present", loc="nha", cast_from=True):
+    def mut(sc):
+        s = {"id": "S03", "title": "t", "lines": [{"id": "S03_L01", "speaker": "host", "text": "q"}],
+             "setting": {"location": loc, "int_ext": "int" if loc == "nha" else "ext", "time": "night", "story_time": "N1 08:00",
+                         "frame": frame, "link": link, "link_note": "trùng sinh về ba năm trước"},
+             "cast": [{"id": "a"}], "staging": []}
+        if reset:
+            s["setting"]["timeline_reset"] = True
+        sc["scenes"].append(s)
+    return mut
 
 
 def _shot_mismatch() -> Gate:
