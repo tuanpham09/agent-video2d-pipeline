@@ -47,8 +47,9 @@ Máy kiểm một phần (`check_rules.py`: pose sheet từng nhân vật, nhậ
 
 ### ▶ Session mới? Đọc [`production-handoff-guide.md`](.agents/skills/video-pipeline/references/production-handoff-guide.md) trước
 
-Hướng dẫn vận hành chi tiết (thứ tự làm việc, nhân vật di chuyển đồng bộ, bẫy đã gặp, chuẩn production) + hai công cụ phải chạy:
+Hướng dẫn vận hành chi tiết (thứ tự làm việc, nhân vật di chuyển đồng bộ, bẫy đã gặp, chuẩn production) + ba công cụ phải chạy:
 - `asset_scan.py --project projects/<slug>` — đồ vật/bối cảnh lời kể nhắc mà library/bible chưa có → tự tạo đúng chuẩn ([`asset-discovery-guide.md`](.agents/skills/video-pipeline/references/asset-discovery-guide.md)).
+- `action_scan.py --project projects/<slug>` — hành động lời kể nhắc (quỳ/đưa/đi/nhìn…) phải có beat đúng người, đúng loại, đúng giờ từ, có SFX ([`action-acting-guide.md`](.agents/skills/video-pipeline/references/action-acting-guide.md)). COVERED ≠ đúng: vẫn xem ảnh.
 - `frame_audit.py --project projects/<slug>` — dựng, chụp khung ở mọi mốc beat, đo (nhân vật có di chuyển thật, đạo cụ trong khung, khung tối/trùng), ghép ảnh → **mở ảnh xem**, sửa, chạy lại trước khi báo xong.
 
 ## 1. Bắt đầu ở đâu
@@ -134,6 +135,7 @@ python .agents/skills/video-pipeline/scripts/check_shots.py --project projects/<
 python .agents/skills/video-pipeline/scripts/check_sync.py --project projects/<slug>
 python .agents/skills/video-pipeline/scripts/check_motion.py --project projects/<slug>    # sau build_video.py (đọc video_demo/motion_plan.json)
 python .agents/skills/video-pipeline/scripts/asset_scan.py --project projects/<slug> [--strict]   # đồ vật/bối cảnh mới trong lời kể (trước shotlist)
+python .agents/skills/video-pipeline/scripts/action_scan.py --project projects/<slug> [--strict]   # hành động lời kể → beat đúng người/loại/giờ (sau shotlist)
 python .agents/skills/video-pipeline/scripts/frame_audit.py --project projects/<slug>            # rà soát khung hình toàn video + contact sheet → MỞ ẢNH XEM
 
 # xem nhanh một shot (hoặc biến thể shotlist --shotlist f.json): dựng + chụp mốc beat + contact sheet → MỞ ẢNH XEM

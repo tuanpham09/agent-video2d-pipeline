@@ -1,0 +1,215 @@
+{
+ "_doc": "Từ vựng HÀNH ĐỘNG tiếng Việt -> loại diễn (cats) mà shot phải có beat tương ứng. action_scan.py dùng. `re` là regex (không dấu hiệu chữ hoa), `cats` là loại evidence chấp nhận (any-of), `physical` = cần SFX, `macro` = gợi ý hành vi mẫu. Thêm mục khi gặp động từ mới; không đổi id cũ.",
+ "actions": {
+  "quy": {
+   "re": "quỳ|khuỵu|quì",
+   "cats": [
+    "posture_kneel"
+   ],
+   "physical": true,
+   "macro": "quy_xuong / quy_lay / cau_xin",
+   "hint": "stance kneel (nhìn nghiêng view tq-l|tq-r)"
+  },
+  "ngoi": {
+   "re": "ngồi|ngồi xuống|ngồi xổm",
+   "cats": [
+    "posture_sit"
+   ],
+   "physical": false,
+   "macro": "set stance=sit",
+   "hint": "stance sit; shot đã mở đầu ngồi thì đủ"
+  },
+  "nam_nga": {
+   "re": "nằm|ngã|ngất|đổ gục|gục xuống|lăn ra",
+   "cats": [
+    "posture_lie"
+   ],
+   "physical": true,
+   "macro": "ngat / soc_roi_ngat",
+   "hint": "ngã hướng AWAY nhân vật khác"
+  },
+  "dung_day": {
+   "re": "đứng dậy|đứng lên|bật dậy|ngồi dậy|trỗi dậy|bò dậy",
+   "cats": [
+    "posture_stand"
+   ],
+   "physical": true,
+   "macro": "dung_day",
+   "hint": "từ kneel/sit/lie về stand"
+  },
+  "di_chuyen": {
+   "re": "đi (?:tới|đến|ra|vào|về|lại|qua|lên|xuống|sang|theo)|bước (?:tới|vào|ra|lại|xuống|lên|đến)|bước đi|chạy|lao|phóng|rượt|đuổi|lùi|tiến (?:lại|tới)|trốn|chui|leo|bò|rời|ra khỏi|vào nhà|đến gần|lại gần|tới gần",
+   "cats": [
+    "move"
+   ],
+   "physical": true,
+   "macro": "di_toi / chay_toi / so_roi_bo_chay",
+   "hint": "beat move có thời gian (R11.3), chân bước, SFX bước chân"
+  },
+  "cam_nam": {
+   "re": "cầm|nắm (?:lấy|chặt|chắc)|chạm|sờ|nhấc|bưng|bê|xách|ôm lấy|túm|chộp|giật|kéo|đẩy|lật|xoa|vuốt|gõ|đập|vỗ|bốc|nhặt|lượm|ném|vứt|quăng",
+   "cats": [
+    "reach",
+    "give"
+   ],
+   "physical": true,
+   "macro": "cham_khan / reach",
+   "hint": "beat reach tới đúng đạo cụ (grip) + SFX"
+  },
+  "mo_dong": {
+   "re": "mở|đóng|khép|hé|bật|tắt|thổi tắt|thắp|đốt|châm|rót|đổ|rắc|vỡ|rơi|đánh rơi|cháy|nổ",
+   "cats": [
+    "prop_state",
+    "reach"
+   ],
+   "physical": true,
+   "macro": "set trạng thái đạo cụ (chuỗi state cách 0,25–0,3 s)",
+   "hint": "đạo cụ đổi state đúng lúc + SFX"
+  },
+  "trao": {
+   "re": "đưa|trao|dúi|phát (?:khăn|cho|từng|bấy|xong|đủ)|đã phát|chìa|đặt vào tay|biếu",
+   "cats": [
+    "give",
+    "reach"
+   ],
+   "physical": true,
+   "macro": "trao_do (hand_over)",
+   "hint": "hand_over cả người cho và người nhận + SFX vải/va"
+  },
+  "nhin": {
+   "re": "nhìn|liếc|ngước|nhìn thấy|trông thấy|ngó|dòm|quay lại|ngoảnh|quay sang|quay mặt|trố mắt|nhìn chằm|nhìn xuống|cúi nhìn|cúi xuống|ngẩng",
+   "cats": [
+    "gaze",
+    "emotion"
+   ],
+   "physical": false,
+   "macro": "nhin_sang / set gaze",
+   "hint": "gaze/look đúng hướng đối tượng"
+  },
+  "cam_xuc": {
+   "re": "khóc|nức nở|rưng|cười|mỉm|nhếch mép|sợ|hoảng|giật mình|sững|choáng|run|rùng mình|lạnh gáy|ngạc nhiên|kinh hãi|rợn|tái mặt|giận|quát|hét|gào|thét|la lên|nghiến|thở dài|thở hổn hển|lo lắng|bàng hoàng|chết lặng|sửng sốt|tức|uất|hận",
+   "cats": [
+    "emotion"
+   ],
+   "physical": false,
+   "macro": "giat_minh / so_hai / lo_lang / set emotion",
+   "hint": "emotion trong emotion_vocab hoặc react flinch"
+  },
+  "cu_chi": {
+   "re": "chỉ tay|chỉ về|chỉ vào|chỉ sang|chỉ ra|vẫy|vung tay|giơ tay|chắp tay|vái|lạy|gật|lắc đầu|ôm đầu|ôm mặt|che mặt|bịt|khoanh tay|chống nạnh|xua tay|nhún vai|cúi đầu|cúi chào",
+   "cats": [
+    "gesture",
+    "reach"
+   ],
+   "physical": false,
+   "macro": "chi_tay / chap_tay / om_dau / react nod",
+   "hint": "pose/react tay đúng cử chỉ"
+  },
+  "dem": {
+   "re": "đếm",
+   "cats": [
+    "gesture",
+    "reach",
+    "gaze"
+   ],
+   "physical": false,
+   "macro": "set gaze quét trái→phải + react nod (đếm đầu) / cham_khan (đếm vật)",
+   "hint": "đếm = mắt quét lần lượt hoặc tay lật; cần ≥2 nhịp (gaze đổi hướng, gật)"
+  }
+ },
+ "negation": [
+  "không",
+  "chưa",
+  "chẳng",
+  "đừng",
+  "chớ",
+  "cấm",
+  "khỏi",
+  "đâu có"
+ ],
+ "generic_markers": [
+  "nếu",
+  "thường",
+  "hay ",
+  "bao giờ cũng",
+  "chiều nào",
+  "mỗi khi",
+  "ai cũng",
+  "người già",
+  "phải",
+  "cứ ",
+  "nên",
+  "đừng",
+  "giả sử",
+  "có thể",
+  "sẽ ",
+  "hễ"
+ ],
+ "kinship_alias": {
+  "mẹ": [
+   "me"
+  ],
+  "bà nội": [
+   "ba_noi"
+  ],
+  "bà": [
+   "ba_noi"
+  ],
+  "bố": [
+   "bo"
+  ],
+  "ba": [
+   "bo"
+  ],
+  "ông": [
+   "ong_cuu"
+  ],
+  "chú hai": [
+   "chu_hai"
+  ],
+  "chú út": [
+   "chu_ut"
+  ]
+ },
+ "staging_do_cats": {
+  "gesture": [
+   "gesture",
+   "reach",
+   "emotion"
+  ],
+  "react": [
+   "emotion",
+   "gesture"
+  ],
+  "look": [
+   "gaze"
+  ],
+  "move": [
+   "move"
+  ],
+  "set_state": [
+   "prop_state"
+  ],
+  "give": [
+   "give"
+  ],
+  "take": [
+   "give",
+   "reach"
+  ],
+  "put": [
+   "give",
+   "reach",
+   "prop_state"
+  ],
+  "kneel": [
+   "posture_kneel"
+  ],
+  "sit": [
+   "posture_sit"
+  ],
+  "fall": [
+   "posture_lie"
+  ]
+ }
+}

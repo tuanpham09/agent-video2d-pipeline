@@ -15,6 +15,7 @@ Video xem hay, giữ chân, **hình khớp tiếng**: mỗi câu kể có thứ 
    python $S/check_rules.py --project $P
    python $S/check_script_logic.py --project $P --strict
    python $S/asset_scan.py --project $P            # đồ vật/bối cảnh mới trong lời kể
+   python $S/action_scan.py --project $P           # hành động lời kể → beat đúng người/loại/giờ (action-acting-guide.md)
    python $S/check_shots.py --project $P
    ```
 4. Tạo task list (một task mỗi bước dưới); bước cuối luôn là "rà soát khung hình + sửa".
@@ -22,12 +23,13 @@ Video xem hay, giữ chân, **hình khớp tiếng**: mỗi câu kể có thứ 
 ## 2. Vòng làm việc chuẩn cho một video
 ```
 kịch bản (R13, drama) → asset_scan → tạo/khai asset thiếu → bible → rig + pose sheet duyệt
-  → TTS (manifest) → shotlist → build_video → frame_audit → MỞ ẢNH XEM → sửa → lặp → check_* → demo 30–40s → người dùng duyệt → full
+  → TTS (manifest) → shotlist → action_scan (sửa MISSING/WRONGWHO/TIMING) → build_video → frame_audit → MỞ ẢNH XEM → sửa → lặp → check_* → demo 30–40s → người dùng duyệt → full
 ```
 - **Kịch bản:** mỗi cảnh có `setting/cast/staging` (R13) và khối `drama` (hook ≤14 từ, gài–gỡ, tension, causes); `check_script_logic.py --strict` + `check_script_drama.py` sạch; cho agent khác review mù (`script_review.py`).
 - **Asset:** chạy `asset_scan.py`; xử lý MISSING/OUTFIT/USE theo `asset-discovery-guide.md` **trước khi** viết shotlist.
 - **Shotlist:** mỗi shot có `location, size, camera, focus, characters[], props[], beats[], sfx[]`. Mỗi câu thoại ≥ 1 beat nhìn thấy được (R5.1); shot ≥ 2 nhân vật thì **mỗi người** có hành vi (R11.1); không khung tĩnh > 6 s (R5.2).
 - **Dựng thử từng shot:** `preview_shot.py --project $P --shot SH0xx [--shotlist biến_thể.json] --at t1,t2,…` → mở `…/preview/<shot>_contact.jpg`. Biến thể shotlist để thử **không** sửa file thật; chỉ khi ưng mới chép vào `shotlist.json`.
+- **Hành động:** chạy `action_scan.py` sau khi có shotlist; mỗi động từ trong lời kể (quỳ, đưa, đi, nhìn, sợ…) phải có beat đúng người, neo `word`, có SFX nếu vật lý (`action-acting-guide.md`). COVERED ≠ đúng — xem ảnh.
 - **Rà soát cả video:** `frame_audit.py --project $P` (xem mục 4) rồi `check_shots/check_sync/check_motion`, `hyperframes lint/check`.
 - **Render nháp một đoạn:** `build_video.py --project $P --shotlist f.json --shots SH0xx --out /đường/dẫn/video` rồi `render.py --project $P --video-dir /đường/dẫn/video --shots SH0xx` (mp4 ra `output/draft-…mp4`). Mở/gửi người dùng xem; nói rõ chưa xem dạng video nếu chưa xem.
 - **Sau mỗi gate:** cập nhật `PROJECT.md` (ngày, lệnh, kết quả, "Ảnh đã XEM: <đường dẫn> — thấy gì, lỗi đã sửa", "Chưa kiểm") rồi commit.

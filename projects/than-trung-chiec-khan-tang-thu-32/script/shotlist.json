@@ -180,7 +180,7 @@
           "id": "mam_tre",
           "state": "cloths",
           "at": "stand:C",
-          "dx": -130
+          "dx": 230
         }
       ],
       "beats": [
@@ -197,7 +197,17 @@
         },
         {
           "line_id": "S01_L03",
-          "t": 1.6,
+          "t": 2.6,
+          "set": {
+            "me": {
+              "emotion": "sad"
+            }
+          },
+          "do": "nét mặt mẹ chùng xuống khi đếm khăn"
+        },
+        {
+          "line_id": "S01_L02",
+          "word": 2,
           "set": {
             "me": {
               "stance": "kneel",
@@ -207,29 +217,57 @@
             }
           },
           "physical": true,
-          "do": "mẹ khuỵu gối xuống bên mâm khăn, cúi nhìn đếm"
+          "do": "mẹ khuỵu gối xuống bên mâm khăn trước khi đếm"
+        },
+        {
+          "line_id": "S01_L02",
+          "word": 4,
+          "macro": "cham_khan",
+          "args": {
+            "char": "me",
+            "side": "l"
+          },
+          "do": "mẹ đưa tay lật từng chiếc khăn khi nói 'đếm'"
         },
         {
           "line_id": "S01_L03",
-          "t": 2.6,
-          "set": {
-            "me": {
-              "emotion": "sad"
-            }
+          "word": 0,
+          "macro": "ha_tay",
+          "args": {
+            "char": "me"
           },
-          "do": "nét mặt mẹ chùng xuống khi đếm khăn"
+          "do": "mẹ thu tay về sau khi đếm"
+        },
+        {
+          "line_id": "S01_L03",
+          "word": 6,
+          "macro": "cham_khan",
+          "args": {
+            "char": "me",
+            "side": "l"
+          },
+          "do": "mẹ chìa tay phát khăn khi nói 'phát'"
+        },
+        {
+          "line_id": "S01_L03",
+          "word": 8,
+          "macro": "ha_tay",
+          "args": {
+            "char": "me"
+          },
+          "do": "mẹ hạ tay xuống"
         }
       ],
       "sfx": [
         {
           "cue": "impact.knee",
           "src": "sfx/impacts_hits/impacts/impact-medium-soft.wav",
-          "t": 1.65
+          "t": 0.5
         },
         {
           "cue": "foley.cloth",
           "src": "sfx/ambience/foley/foley-fabric-touch.wav",
-          "t": 1.7
+          "t": 0.55
         }
       ]
     },
@@ -619,6 +657,26 @@
               "gaze": "left"
             }
           }
+        },
+        {
+          "line_id": "S01_L08",
+          "t": 0.9,
+          "do": "mẹ đảo mắt sang phải, gật khẽ đếm đầu tiếp theo",
+          "physical": false,
+          "set": {
+            "me": {
+              "gaze": "right"
+            }
+          }
+        },
+        {
+          "line_id": "S01_L08",
+          "t": 1.5,
+          "macro": "nghe_gat",
+          "args": {
+            "char": "me"
+          },
+          "do": "mẹ gật khẽ nhẩm số"
         },
         {
           "line_id": "S01_L08",
