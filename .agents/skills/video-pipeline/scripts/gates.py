@@ -89,6 +89,15 @@ def gate_drama(proj: Path, phase: str) -> tuple[str, int, str]:
     return "check_script_drama", code, out
 
 
+def gate_assets(proj: Path, phase: str) -> tuple[str, int, str]:
+    """Đồ vật/bối cảnh lời kể nhắc mà chưa có asset/chưa khai pending (asset_scan.py). Demo: chỉ báo; full/final: --strict."""
+    cmd = [sys.executable, str(SCRIPTS / "asset_scan.py"), "--project", str(proj), "--no-write"]
+    if phase in ("full", "final"):
+        cmd.append("--strict")
+    code, out = run(cmd, cwd=REPO)
+    return "asset_scan", code, out
+
+
 def gate_sync(proj: Path) -> tuple[str, int, str]:
     code, out = run([sys.executable, str(SCRIPTS / "check_sync.py"),
                      "--project", str(proj)], cwd=REPO)
@@ -189,6 +198,7 @@ def main() -> int:
         lambda: gate_shots(proj, args.scenes),
         lambda: gate_script(proj, args.scenes, args.phase),
         lambda: gate_drama(proj, args.phase),
+        lambda: gate_assets(proj, args.phase),
         lambda: gate_sync(proj),
     ]
     hf_skipped = ""
@@ -219,7 +229,7 @@ def main() -> int:
 
     print(f"gates ({len(jobs)} gate song song): {total:.1f}s")
     failed: list[str] = []
-    for name in ("check_rules", "check_shots", "check_script_logic", "check_script_drama", "check_sync", "hyperframes"):
+    for name in ("check_rules", "check_shots", "check_script_logic", "check_script_drama", "asset_scan", "check_sync", "hyperframes"):
         if name not in results:
             continue
         code, out, _ = results[name]

@@ -45,6 +45,12 @@ Chỉ thị của người dùng (phiên 2026-11-22): các agent khác làm vide
 
 Máy kiểm một phần (`check_rules.py`: pose sheet từng nhân vật, nhật ký gate có ảnh đã xem); phần còn lại do bạn tự giữ kỷ luật. Đề xuất đưa thành luật R10 trong `RULES.md` đang chờ người dùng duyệt: [`references/RULES-R10-proposal.md`](.agents/skills/video-pipeline/references/RULES-R10-proposal.md) (agent không tự sửa `RULES.md`, R0.3).
 
+### ▶ Session mới? Đọc [`production-handoff-guide.md`](.agents/skills/video-pipeline/references/production-handoff-guide.md) trước
+
+Hướng dẫn vận hành chi tiết (thứ tự làm việc, nhân vật di chuyển đồng bộ, bẫy đã gặp, chuẩn production) + hai công cụ phải chạy:
+- `asset_scan.py --project projects/<slug>` — đồ vật/bối cảnh lời kể nhắc mà library/bible chưa có → tự tạo đúng chuẩn ([`asset-discovery-guide.md`](.agents/skills/video-pipeline/references/asset-discovery-guide.md)).
+- `frame_audit.py --project projects/<slug>` — dựng, chụp khung ở mọi mốc beat, đo (nhân vật có di chuyển thật, đạo cụ trong khung, khung tối/trùng), ghép ảnh → **mở ảnh xem**, sửa, chạy lại trước khi báo xong.
+
 ## 1. Bắt đầu ở đâu
 
 Gọi skill **`/video-pipeline`** cho mọi yêu cầu làm video. Skill đó giữ thứ tự phase, checkpoint và QC. Quy trình chi tiết, checklist từng giai đoạn: `.agents/skills/video-pipeline/references/workflow-v2.md`.
@@ -127,6 +133,8 @@ python .agents/skills/video-pipeline/scripts/check_script_logic.py --project pro
 python .agents/skills/video-pipeline/scripts/check_shots.py --project projects/<slug>
 python .agents/skills/video-pipeline/scripts/check_sync.py --project projects/<slug>
 python .agents/skills/video-pipeline/scripts/check_motion.py --project projects/<slug>    # sau build_video.py (đọc video_demo/motion_plan.json)
+python .agents/skills/video-pipeline/scripts/asset_scan.py --project projects/<slug> [--strict]   # đồ vật/bối cảnh mới trong lời kể (trước shotlist)
+python .agents/skills/video-pipeline/scripts/frame_audit.py --project projects/<slug>            # rà soát khung hình toàn video + contact sheet → MỞ ẢNH XEM
 
 # xem nhanh một shot (hoặc biến thể shotlist --shotlist f.json): dựng + chụp mốc beat + contact sheet → MỞ ẢNH XEM
 python .agents/skills/video-pipeline/scripts/preview_shot.py --project projects/<slug> --shot SH0xx

@@ -211,6 +211,10 @@ Quy ước (đã kiểm bằng cách ghép thử một cảnh: bối cảnh + b�
 - [ ] `python .agents/skills/video-pipeline/scripts/check_script_drama.py --project projects/<slug> --strict` → 0 lỗi (`gates.py` đã gồm: demo chỉ cảnh báo, `--phase full`: `--strict`).
 - [ ] Review độc lập ≥3 lens (logic, loops, retention) bằng agent khác theo [`script-review-protocol.md`](script-review-protocol.md); mọi `must` đã sửa hoặc có lý do trong `PROJECT.md`; `script/review/REVIEW.md` có trong project.
 
+### C1d. Đồ vật & bối cảnh mới trong lời kể (gate trước shotlist, chạy lại mỗi khi sửa lời)
+- [ ] `python .agents/skills/video-pipeline/scripts/asset_scan.py --project projects/<slug>` → xử lý từng mục `MISSING/OUTFIT/USE/CANDIDATE` theo [`asset-discovery-guide.md`](asset-discovery-guide.md) (tra library → clone gần nhất → đúng chuẩn → xem ảnh → `use` → khai bible; hoặc `pending` + lý do). `--strict` sạch trước cổng full (`gates.py` đã gồm: demo chỉ báo, `--phase full`: strict).
+- [ ] Đọc kịch bản tìm **động từ + đồ vật** (cầm/đưa/giấu/mở/xé…) mà công cụ không bắt được; mỗi vật phải nhìn thấy trong shot.
+
 ### C2. Shotlist (`script/shotlist.json`) — mỗi câu thoại một beat diễn
 
 ```json
@@ -274,6 +278,7 @@ cd projects/<slug>/video && npx hyperframes lint && npx hyperframes check --json
 ```
 - [ ] Mọi lệnh áp dụng cho chế độ của dự án đều pass (A/B: cả năm lệnh; C: bốn lệnh còn lại). `check_shots` bỏ qua cảnh ngoài lát cắt nhờ `--scenes` (id scene sai/không có trong manifest → lỗi, không được "OK rỗng").
 - [ ] Gộp 4 gate chế độ C thành 1 lệnh (chạy song song, Opt round 2): `python .agents/skills/video-pipeline/scripts/gates.py --project projects/<slug> [--phase demo] [--scenes S01]` — kết quả gộp, mã thoát 1 nếu gate nào fail. Chế độ A/B chạy thêm `originality_check.py` riêng.
+- [ ] **Rà soát khung hình toàn bộ**: `python .agents/skills/video-pipeline/scripts/frame_audit.py --project projects/<slug>` → 0 lỗi (F1–F6), đọc mọi cảnh báo, **mở từng `video_audit/sheets/<shot>_contact.jpg`**, sửa, chạy lại. Chi tiết và bẫy đã gặp: [`production-handoff-guide.md`](production-handoff-guide.md).
 - [ ] Xem snapshot **từng shot** (không chỉ từng scene): nhân vật cùng màu/tỉ lệ/trang phục; đạo cụ đúng trạng thái; bối cảnh không đổi vô cớ.
 - [ ] Nghe riêng 3 lớp: chỉ giọng; giọng + BGM; mix đủ. Không SFX nào che lời.
 - [ ] Mỗi câu thoại ngắn: tua khung hình, có chuyển động/biểu cảm riêng tại câu đó.

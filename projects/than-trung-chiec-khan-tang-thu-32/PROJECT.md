@@ -214,3 +214,12 @@
 - Demo: `scratchpad/sl_door.json` (SH_DOOR mượn line S01_L07, span 0–4,2 s, wide + dolly_in + parallax on): đi L→R 1,6 s, `reach` tay nắm (grip a=[0.76,0.56]), cửa crack→half→open, nhân vật afraid. Clip `output/draft-SH_DOOR-20261129-183655.mp4`.
 - Ảnh đã XEM: `scratchpad/doorq/preview/SH_DOOR_contact.jpg` — nhân vật đi tới cửa, tay chạm tay nắm, cửa mở kèm ánh sáng xanh ngoài cửa. Lỗi đã sửa: nhân vật đứng yên (bug `move`); tay vươn sai (door ở xa/IK quá tầm).
 - Chưa kiểm: clip MP4 chưa xem dạng video; shot demo chưa đưa vào shotlist thật nên `check_shots`/`check_motion` chưa chạy cho nó; các shot cũ dùng `move` (nếu có) chưa so lại; nhân vật đứng che cánh cửa khi mở (chưa có cách đứng lệch ngoài anchor L/C/R).
+
+### 2026-11-30 — Công cụ phát hiện đồ vật mới (`asset_scan`) + rà khung hình (`frame_audit`) + sửa SH003
+- Thay đổi: `asset_scan.py` + `data/asset_lexicon.json` (gate `gate_assets` trong `gates.py`; strict ở full/final); `frame_audit.py` (F1–F6, contact sheet); hướng dẫn `asset-discovery-guide.md`, `production-handoff-guide.md`; workflow-v2 mục C1d + C6; doc-map 3i/3j; AGENTS.md trỏ session mới.
+- Lỗi generator đã sửa nhờ `frame_audit` F1: `nod_js`/`flinch_js` (react) cũng tween `<g>` không có x/y → nay trỏ svg `-pos`.
+- SH003: đổi sang medium + push_in, nhân vật quỳ (reach xuống sàn chưa hỗ trợ), mâm tre `dx -130`.
+- Lệnh: `test_asset_scan`, `test_frame_audit`, `test_parallax` OK; `library.py check` 0 lỗi; `check_rules --phase demo` 0 lỗi; `frame_audit` 13 shot demo: 0 lỗi, còn cảnh báo (bên dưới). `check_shots` vẫn 401 lỗi có từ trước (cảnh ngoài demo chưa có shot), không do thay đổi này.
+- Ảnh đã XEM: `scratchpad/audit2/sheets/SH003_contact.jpg` (nhân vật đứng rồi quỳ cạnh mâm tre, di chuyển thật giữa các mốc, mâm hiện trong khung), `SH009_contact.jpg` (cận mặt mẹ, đèn tắt sầm, mắt trố → nhắm; bị cắt dưới vai là cố ý), `SH006_contact.jpg` (ngoại cảnh đêm, nhà + đèn dầu, tối cố ý). Lỗi đã sửa: SH003 nhân vật không di chuyển / tay chạm sàn.
+- Cảnh báo còn lại (chưa sửa, ghi nhận): F4 `mourning_cloth` nhắc ở SH003/SH006 nhưng chưa có đạo cụ; F3 `bat_huong`/`mam_tre` khai nhưng ngoài khung ở cận cảnh SH009/SH011/SH013; F6 3 shot liền cùng cỡ/camera (SH003–005); F5 SH006/SH012 tối (cố ý); SH003→SH004 khung đầu gần trùng. `asset_scan`: MISSING 12 (vd gương ở S18) — chưa tạo, cần tạo trước cổng full.
+- Chưa kiểm: các shot ngoài demo; chuyển động liên tục/âm thanh/khẩu hình (chỉ khung tĩnh); chưa render MP4 qua HyperFrames; chỉ xem 3/13 contact sheet trong đợt này (đợt trước đã xem montage0–3).

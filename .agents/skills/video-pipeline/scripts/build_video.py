@@ -595,11 +595,11 @@ def facing_view(cid: str, t: float, tracks: dict) -> str:
 
 def nod_js(sel: str, t: float) -> str:
     # gật: cả thân rig xuống 2.5 px rồi về chỗ cũ (yoyo 2 nhịp = kết thúc đúng vị trí ban đầu)
-    return f'tl.to("{sel}", {{attr: {{y: "+=2.5"}}, duration: 0.14, repeat: 1, yoyo: true, ease: "sine.inOut"}}, {t:.2f});'
+    return f'tl.to("{sel}-pos", {{attr: {{y: "+=2.5"}}, duration: 0.14, repeat: 1, yoyo: true, ease: "sine.inOut"}}, {t:.2f});'
 
 
 def flinch_js(sel: str, t: float) -> str:
-    return f'tl.to("{sel}", {{attr: {{x: "-=6"}}, duration: 0.08, repeat: 1, yoyo: true, ease: "power2.out"}}, {t:.2f});'
+    return f'tl.to("{sel}-pos", {{attr: {{x: "-=6"}}, duration: 0.08, repeat: 1, yoyo: true, ease: "power2.out"}}, {t:.2f});'
 
 
 def build_shot_js(st: Stage, dur: float, abs0: float, ctx: Ctx) -> str:
