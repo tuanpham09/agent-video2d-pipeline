@@ -19,6 +19,7 @@
 | 3i | `.agents/skills/video-pipeline/references/asset-discovery-guide.md` | Phát hiện & tạo đạo cụ/bối cảnh/trang phục mới từ lời kể (`asset_scan.py`, `data/asset_lexicon.json`), quy trình đúng chuẩn library |
 | 3j | `.agents/skills/video-pipeline/references/production-handoff-guide.md` | **Đọc đầu session mới**: thứ tự làm việc, cách ghi shot nhân vật di chuyển, rà soát khung hình (`frame_audit.py`), bẫy đã gặp, chuẩn hay/giữ chân, mẫu báo cáo |
 | 3k | `.agents/skills/video-pipeline/references/action-acting-guide.md` | Hiểu hành động trong lời kể để diễn đúng người/loại/giờ (`action_scan.py`, `data/action_lexicon.json`); COVERED ≠ đúng → phải xem ảnh |
+| 3l | `.agents/skills/video-pipeline/references/scenery-and-interaction-guide.md` | **Bắt buộc**: bối cảnh không lặp, trong/ngoài & ngày/đêm đúng, tương tác nhân vật phong phú (`check_scenery.py` SC1–SC12); đề xuất luật `RULES-R15-proposal.md` |
 | 4 | `.agents/skills/video-pipeline/references/2d-animation-doctrine.md` | Kỹ thuật diễn xuất, rig, SFX, checklist HyperFrames. |
 | 5 | `library/README.md` | Chuẩn asset dùng chung, cách `use`/`promote`. |
 | 6 | `HANDOFF.md` | Việc đang dở, trạng thái thực tế của phiên trước. |

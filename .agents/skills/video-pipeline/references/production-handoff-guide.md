@@ -29,6 +29,7 @@ kịch bản (R13, drama) → asset_scan → tạo/khai asset thiếu → bible 
 - **Asset:** chạy `asset_scan.py`; xử lý MISSING/OUTFIT/USE theo `asset-discovery-guide.md` **trước khi** viết shotlist.
 - **Shotlist:** mỗi shot có `location, size, camera, focus, characters[], props[], beats[], sfx[]`. Mỗi câu thoại ≥ 1 beat nhìn thấy được (R5.1); shot ≥ 2 nhân vật thì **mỗi người** có hành vi (R11.1); không khung tĩnh > 6 s (R5.2).
 - **Dựng thử từng shot:** `preview_shot.py --project $P --shot SH0xx [--shotlist biến_thể.json] --at t1,t2,…` → mở `…/preview/<shot>_contact.jpg`. Biến thể shotlist để thử **không** sửa file thật; chỉ khi ưng mới chép vào `shotlist.json`.
+- **Bối cảnh & tương tác (BẮT BUỘC):** `check_scenery.py` + `scenery-and-interaction-guide.md` — không lặp bối cảnh, trong/ngoài & ngày/đêm đúng, nhân vật quay vào nhau/đi lại/chạm đồ; gate xanh chỉ là sàn, phải mở ảnh.
 - **Hành động:** chạy `action_scan.py` sau khi có shotlist; mỗi động từ trong lời kể (quỳ, đưa, đi, nhìn, sợ…) phải có beat đúng người, neo `word`, có SFX nếu vật lý (`action-acting-guide.md`). COVERED ≠ đúng — xem ảnh.
 - **Rà soát cả video:** `frame_audit.py --project $P` (xem mục 4) rồi `check_shots/check_sync/check_motion`, `hyperframes lint/check`.
 - **Render nháp một đoạn:** `build_video.py --project $P --shotlist f.json --shots SH0xx --out /đường/dẫn/video` rồi `render.py --project $P --video-dir /đường/dẫn/video --shots SH0xx` (mp4 ra `output/draft-…mp4`). Mở/gửi người dùng xem; nói rõ chưa xem dạng video nếu chưa xem.

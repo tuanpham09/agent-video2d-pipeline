@@ -57,6 +57,8 @@
     "sky_night_low": "#1d2b31",
     "sky_dawn": "#8aa0a6",
     "sky_dawn_low": "#e3c49a",
+    "sky_day": "#8fc6e0",
+    "sky_day_low": "#e6f1e4",
     "moon": "#e8e6d2",
     "mist": "#9fb0b0",
     "leaf": "#2d4a35",
@@ -73,6 +75,7 @@
     "light_warm": "#ffb060",
     "light_red": "#c01818",
     "light_dawn": "#ffd9a0",
+    "light_day": "#fff4d6",
     "light_cold": "#5c7fa8",
     "vignette": "#000000"
   }

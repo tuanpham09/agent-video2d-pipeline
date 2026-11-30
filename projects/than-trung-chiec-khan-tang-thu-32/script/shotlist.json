@@ -24,6 +24,14 @@
           "emotion": "calm",
           "gaze": "left",
           "pose": "idle"
+        },
+        {
+          "id": "me",
+          "at": "R",
+          "stance": "stand",
+          "emotion": "focused",
+          "gaze": "left",
+          "pose": "idle"
         }
       ],
       "props": [
@@ -64,6 +72,17 @@
           "set": {
             "ong_cuu": {
               "gaze": "up"
+            }
+          }
+        },
+        {
+          "line_id": "S01_L01",
+          "t": 1.0,
+          "physical": false,
+          "do": "mẹ đứng cạnh cửa, mắt nhìn về phía ông Cửu rồi cúi xuống mâm khăn",
+          "set": {
+            "me": {
+              "gaze": "down"
             }
           }
         }
@@ -289,7 +308,15 @@
           "stance": "stand",
           "emotion": "focused",
           "gaze": "down",
-          "pose": "reach-l"
+          "pose": "idle"
+        },
+        {
+          "id": "ong_cuu",
+          "at": "R",
+          "stance": "stand",
+          "emotion": "focused",
+          "gaze": "left",
+          "pose": "idle"
         }
       ],
       "props": [
@@ -324,6 +351,20 @@
       "beats": [
         {
           "line_id": "S01_L04",
+          "t": 0.0,
+          "physical": false,
+          "do": "hai người quay vào nhau: mẹ hướng phải, ông Cửu hướng trái",
+          "set": {
+            "me": {
+              "view": "tq-r"
+            },
+            "ong_cuu": {
+              "view": "tq-l"
+            }
+          }
+        },
+        {
+          "line_id": "S01_L04",
           "t": 0.3,
           "do": "mẹ đếm lại từng nếp khăn, môi mấp máy nhẩm",
           "physical": false
@@ -337,6 +378,16 @@
             "me": {
               "pose": "idle"
             }
+          }
+        },
+        {
+          "line_id": "S01_L04",
+          "t": 1.2,
+          "physical": false,
+          "do": "ông Cửu gật chậm tán thành, mắt nhìn mẹ",
+          "macro": "nghe_gat",
+          "args": {
+            "char": "ong_cuu"
           }
         }
       ],
@@ -719,6 +770,14 @@
           "emotion": "worried",
           "gaze": "down",
           "pose": "idle"
+        },
+        {
+          "id": "ong_cuu",
+          "at": "R",
+          "stance": "sit",
+          "emotion": "dread",
+          "gaze": "left",
+          "pose": "idle"
         }
       ],
       "props": [
@@ -753,6 +812,18 @@
           "set": {
             "host": {
               "gaze": "left"
+            }
+          }
+        },
+        {
+          "line_id": "S01_L09a",
+          "t": 1.4,
+          "physical": false,
+          "do": "ông Cửu cúi đầu nặng nề, mắt lảng đi",
+          "set": {
+            "ong_cuu": {
+              "gaze": "down",
+              "emotion": "sad"
             }
           }
         }

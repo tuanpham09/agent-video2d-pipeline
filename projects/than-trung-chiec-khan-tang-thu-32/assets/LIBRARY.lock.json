@@ -2,8 +2,8 @@
   "items": {
     "house_altar_room": {
       "kind": "location",
-      "version": 1,
-      "sha256": "200d4eb7055dca06c8c0ecbc83b393571baf57f80d90f17ece954dd3ae7181c6",
+      "version": 2,
+      "sha256": "b89edb07cb1ec83fd0f95df881a246397ccc4c3655ef37931a13a34845b1dbbc",
       "file": "assets/bg/house_altar_room.svg"
     },
     "village_yard_night": {
@@ -119,5 +119,5 @@
     "base",
     "folk-horror-vn"
   ],
-  "palette_sha": "eae6952ae170493f29099aab1618f902cf9e068bf2d6b89e0a87cb79b1804612"
+  "palette_sha": "0638d132265a6dad1724d5c15d6ee9e7814c0192971d0cdd4d6a6c5d3d3d4c60"
 }

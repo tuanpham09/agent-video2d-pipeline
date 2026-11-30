@@ -45,11 +45,21 @@ Chỉ thị của người dùng (phiên 2026-11-22): các agent khác làm vide
 
 Máy kiểm một phần (`check_rules.py`: pose sheet từng nhân vật, nhật ký gate có ảnh đã xem); phần còn lại do bạn tự giữ kỷ luật. Đề xuất đưa thành luật R10 trong `RULES.md` đang chờ người dùng duyệt: [`references/RULES-R10-proposal.md`](.agents/skills/video-pipeline/references/RULES-R10-proposal.md) (agent không tự sửa `RULES.md`, R0.3).
 
+### ⛔ Bối cảnh & tương tác nhân vật — BẮT BUỘC (chỉ thị người dùng, phiên 2026-11-30; đề xuất luật R15 chờ duyệt)
+
+Người dùng thấy: bối cảnh lặp nhàm chán; cảnh trong nhà mà hình vẫn là ngoài nhà (hoặc ban ngày mà hình ban đêm); nhân vật tương tác quá đơn giản. Đọc [`scenery-and-interaction-guide.md`](.agents/skills/video-pipeline/references/scenery-and-interaction-guide.md) **trước khi viết shotlist** và chạy `check_scenery.py` (nằm trong `gates.py`):
+1. **Trong/ngoài đúng**: `int_ext` = `bible.kind` = asset library; cảnh nội thất không shot nào hiện ngoại cảnh trừ `kind: insert|cutaway`.
+2. **Ngày/đêm đúng**: `time` ↔ `light` (day/night/dusk/dawn); `warm` không phải ban ngày; khai đủ `light_states` trong bible.
+3. **Không lặp**: một nơi ≤ 25 % số cảnh, chuỗi cùng nơi ≤ 25 s không đổi nơi/insert, ≥ 3 góc khác nhau, đổi nơi ≥ 1 lần/30 s; đổi giờ/ánh sáng/đạo cụ khi buộc ở cùng phòng.
+4. **Tương tác phong phú**: cảnh ≥ 2 người có blocking, quay vào nhau (không đứng song song nhìn camera), ≥ 35 % shot có ≥ 2 người, có move/hand_over/chạm đồ và một beat quan hệ; người nghe diễn, không chỉ gật.
+5. Gate xanh chỉ là sàn: **mở ảnh xem** (R10.2) rồi mới báo xong.
+
 ### ▶ Session mới? Đọc [`production-handoff-guide.md`](.agents/skills/video-pipeline/references/production-handoff-guide.md) trước
 
-Hướng dẫn vận hành chi tiết (thứ tự làm việc, nhân vật di chuyển đồng bộ, bẫy đã gặp, chuẩn production) + ba công cụ phải chạy:
+Hướng dẫn vận hành chi tiết (thứ tự làm việc, nhân vật di chuyển đồng bộ, bẫy đã gặp, chuẩn production) + bốn công cụ phải chạy:
 - `asset_scan.py --project projects/<slug>` — đồ vật/bối cảnh lời kể nhắc mà library/bible chưa có → tự tạo đúng chuẩn ([`asset-discovery-guide.md`](.agents/skills/video-pipeline/references/asset-discovery-guide.md)).
 - `action_scan.py --project projects/<slug>` — hành động lời kể nhắc (quỳ/đưa/đi/nhìn…) phải có beat đúng người, đúng loại, đúng giờ từ, có SFX ([`action-acting-guide.md`](.agents/skills/video-pipeline/references/action-acting-guide.md)). COVERED ≠ đúng: vẫn xem ảnh.
+- `check_scenery.py --project projects/<slug>` — bối cảnh lặp / trong-ngoài / ngày-đêm sai / tương tác nghèo (mục trên).
 - `frame_audit.py --project projects/<slug>` — dựng, chụp khung ở mọi mốc beat, đo (nhân vật có di chuyển thật, đạo cụ trong khung, khung tối/trùng), ghép ảnh → **mở ảnh xem**, sửa, chạy lại trước khi báo xong.
 
 ## 1. Bắt đầu ở đâu
@@ -136,6 +146,7 @@ python .agents/skills/video-pipeline/scripts/check_sync.py --project projects/<s
 python .agents/skills/video-pipeline/scripts/check_motion.py --project projects/<slug>    # sau build_video.py (đọc video_demo/motion_plan.json)
 python .agents/skills/video-pipeline/scripts/asset_scan.py --project projects/<slug> [--strict]   # đồ vật/bối cảnh mới trong lời kể (trước shotlist)
 python .agents/skills/video-pipeline/scripts/action_scan.py --project projects/<slug> [--strict]   # hành động lời kể → beat đúng người/loại/giờ (sau shotlist)
+python .agents/skills/video-pipeline/scripts/check_scenery.py --project projects/<slug> [--strict]   # bối cảnh không lặp, trong/ngoài, ngày/đêm, tương tác nhân vật
 python .agents/skills/video-pipeline/scripts/frame_audit.py --project projects/<slug>            # rà soát khung hình toàn video + contact sheet → MỞ ẢNH XEM
 
 # xem nhanh một shot (hoặc biến thể shotlist --shotlist f.json): dựng + chụp mốc beat + contact sheet → MỞ ẢNH XEM
