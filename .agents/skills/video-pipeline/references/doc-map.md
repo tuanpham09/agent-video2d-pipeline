@@ -21,6 +21,7 @@
 | 3k | `.agents/skills/video-pipeline/references/action-acting-guide.md` | Hiểu hành động trong lời kể để diễn đúng người/loại/giờ (`action_scan.py`, `data/action_lexicon.json`); COVERED ≠ đúng → phải xem ảnh |
 | 3l | `.agents/skills/video-pipeline/references/scenery-and-interaction-guide.md` | **Bắt buộc**: bối cảnh không lặp, trong/ngoài & ngày/đêm đúng, tương tác nhân vật phong phú (`check_scenery.py` SC1–SC12); đề xuất luật `RULES-R15-proposal.md` |
 | 3m | `.agents/skills/video-pipeline/references/look-fx-guide.md` | Tuỳ chọn: `look: cinematic` (shade/rim, ánh sáng, bụi, vignette, grain) — mặc định tắt; `look_fx.py` |
+| 3n | `.agents/skills/video-pipeline/references/rig-rich-noir-guide.md` | Tuỳ chọn: rig `rich` (24 biểu cảm, 4 miệng, 20 tư thế, 4 dáng thân) + `style: noir` (đầu to, mắt to có ánh, bóng) cho phim ma |
 | 4 | `.agents/skills/video-pipeline/references/2d-animation-doctrine.md` | Kỹ thuật diễn xuất, rig, SFX, checklist HyperFrames. |
 | 5 | `library/README.md` | Chuẩn asset dùng chung, cách `use`/`promote`. |
 | 6 | `HANDOFF.md` | Việc đang dở, trạng thái thực tế của phiên trước. |

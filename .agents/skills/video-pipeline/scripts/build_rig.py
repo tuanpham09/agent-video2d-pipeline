@@ -60,6 +60,7 @@ VB_W, VB_H = 520, 600  # rộng hơn để tay vươn/chỉ không bị cắt
 SHOULDER_Y = 318
 ELBOW_Y = 388
 NECK_Y = 275
+NOIR_HEAD = 1.2   # style noir: đầu to hơn archetype
 
 # brow rot: dương = đầu mày phía trong nhướn lên; mc: >0 cười, <0 mếu
 EMOTIONS = {
@@ -84,6 +85,36 @@ EMOTIONS = {
     "furious": dict(byl=5, byr=5, br=-26, lid=0.3, ps=0.7, es=1.0, shade=0.04, tear=0, mouth="open", mc=0.0, gx=0),
 }
 
+# ── gói "rich" (2026-12-01): thêm biểu cảm/hình miệng/tư thế/dáng thân cho phim ma. Chỉ bật khi rig có `"rich": true` hoặc `"style": "noir"`;
+# rig không bật thì SVG/CSS/rig.json giữ nguyên từng byte. Thêm biến: sweat (giọt mồ hôi), bags (quầng thâm), blush (má hồng).
+EMOTIONS_RICH = {
+    "terrified": dict(byl=-12, byr=-12, br=6, lid=0.0, ps=0.42, es=1.25, shade=0.0, tear=0, mouth="scream", mc=0.0, gx=0, sweat=1, bags=0.3),
+    "scream": dict(byl=-14, byr=-14, br=4, lid=0.0, ps=0.4, es=1.2, shade=0.0, tear=0.3, mouth="scream", mc=0.0, gx=0, bags=0.2),
+    "startled": dict(byl=-10, byr=-10, br=0, lid=0.0, ps=0.55, es=1.2, shade=0.0, tear=0, mouth="round", mc=0.0, gx=0),
+    "nervous": dict(byl=-4, byr=-4, br=11, lid=0.05, ps=0.85, es=1.04, shade=0.0, tear=0, mouth="wobble", mc=0.0, gx=0, sweat=1),
+    "tense": dict(byl=-2, byr=0, br=5, lid=0.1, ps=0.8, es=1.05, shade=0.0, tear=0, mouth="closed", mc=-0.2, gx=0, sweat=0.5),
+    "creepy_smile": dict(byl=2, byr=2, br=-6, lid=0.12, ps=0.55, es=1.12, shade=0.12, tear=0, mouth="grin", mc=0.0, gx=0, bags=0.6),
+    "eerie_smile": dict(byl=0, byr=0, br=-2, lid=0.3, ps=0.75, es=1.0, shade=0.1, tear=0, mouth="closed", mc=1.4, gx=0, bags=0.4),
+    "malice": dict(byl=4, byr=4, br=-15, lid=0.24, ps=0.6, es=1.0, shade=0.1, tear=0, mouth="grin", mc=0.0, gx=0, bags=0.3),
+    "possessed": dict(byl=0, byr=0, br=-3, lid=0.16, ps=0.2, es=1.12, shade=0.26, tear=0, mouth="closed", mc=0.0, gx=0, bags=0.9),
+    "blank": dict(byl=0, byr=0, br=0, lid=0.38, ps=0.85, es=1.0, shade=0.1, tear=0, mouth="closed", mc=0.0, gx=0, bags=0.5),
+    "dazed": dict(byl=-2, byr=-2, br=2, lid=0.46, ps=0.9, es=1.0, shade=0.0, tear=0, mouth="half", mc=0.0, gx=0, bags=0.3),
+    "hopeless": dict(byl=-3, byr=-3, br=14, lid=0.52, ps=0.75, es=1.0, shade=0.12, tear=0, mouth="closed", mc=-1.3, gx=0, bags=0.7),
+    "exhausted": dict(byl=0, byr=0, br=6, lid=0.58, ps=0.95, es=1.0, shade=0.05, tear=0, mouth="closed", mc=-0.5, gx=0, bags=1),
+    "sleepy": dict(byl=0, byr=0, br=2, lid=0.72, ps=1.0, es=1.0, shade=0.0, tear=0, mouth="closed", mc=0.3, gx=0, bags=0.3),
+    "weeping": dict(byl=-3, byr=-3, br=19, lid=0.42, ps=1.0, es=1.0, shade=0.0, tear=1, mouth="closed", mc=-1.3, gx=0, bags=0.4),
+    "sobbing": dict(byl=-4, byr=-4, br=23, lid=0.6, ps=1.0, es=1.0, shade=0.0, tear=1, mouth="wobble", mc=0.0, gx=0, bags=0.5, blush=0.4),
+    "hysterical": dict(byl=-8, byr=-8, br=12, lid=0.4, ps=0.8, es=1.05, shade=0.06, tear=0.8, mouth="scream", mc=0.0, gx=0, bags=0.5),
+    "disgust": dict(byl=-9, byr=4, br=-8, lid=0.34, ps=0.95, es=1.0, shade=0.0, tear=0, mouth="gritted", mc=-1.4, gx=0, mk=-6),
+    "teeth_bared": dict(byl=5, byr=5, br=-23, lid=0.26, ps=0.7, es=1.0, shade=0.05, tear=0, mouth="gritted", mc=0.0, gx=0),
+    "pain": dict(byl=-6, byr=-6, br=20, lid=0.6, ps=0.8, es=1.0, shade=0.04, tear=0.3, mouth="gritted", mc=0.0, gx=0, sweat=0.7, bags=0.3),
+    "guilty": dict(byl=-3, byr=-3, br=14, lid=0.36, ps=0.95, es=1.0, shade=0.0, tear=0, mouth="closed", mc=-0.6, gx=0, blush=0.6),
+    "awe": dict(byl=-8, byr=-8, br=2, lid=0.0, ps=1.15, es=1.12, shade=0.0, tear=0, mouth="half", mc=0.0, gx=0),
+    "deadpan": dict(byl=0, byr=0, br=0, lid=0.28, ps=0.9, es=1.0, shade=0.0, tear=0, mouth="closed", mc=0.0, gx=0),
+    "bashful": dict(byl=-5, byr=-5, br=9, lid=0.22, ps=1.05, es=1.0, shade=0.0, tear=0, mouth="closed", mc=0.8, gx=0, blush=1),
+}
+MOUTHS_RICH = ("scream", "grin", "gritted", "wobble")
+
 # (góc cánh trên, góc cẳng tay) cho [arm-l, arm-r]; arm-r là ảnh gương của arm-l
 POSES = {
     "idle": ((-4, 0), (4, 0)),
@@ -104,6 +135,32 @@ POSES = {
     # lạy: hai tay chống xuống đất phía trước, hơi xoè (dùng với stance lay)
     "prostrate": ((-30, -8), (30, 8)),
 }
+
+# Tư thế tay của gói "rich". Quy ước góc: l = tay trái nhân vật (bên phải người xem), góc ÂM = vung ra ngoài/lên, DƯƠNG = vào trong người; r đối xứng.
+POSES_RICH = {
+    "reach-r": ((4, 0), (95, 4)),
+    "point-r": ((4, 0), (72, 8)),
+    "point-up-l": ((-170, -10), (4, 0)),
+    "point-up-r": ((4, 0), (170, 10)),
+    "arms-wide": ((-100, -10), (100, 10)),
+    "hands-hips": ((-30, 50), (30, -50)),
+    "cross-arms": ((-6, 118), (6, -118)),
+    "hug-self": ((10, 150), (-10, -150)),
+    "hands-mouth": ((55, 125), (-55, -125)),
+    "clutch-chest-l": ((15, 125), (4, 0)),
+    "clutch-chest-r": ((-4, 0), (-15, -125)),
+    "hands-head": ((-120, -93), (120, 93)),
+    "hands-up": ((-75, -105), (75, 105)),
+    "shrug": ((-40, -60), (40, 60)),
+    "wave-a": ((-140, -25), (4, 0)),
+    "wave-b": ((-140, 25), (4, 0)),
+    "beckon-a": ((-80, -70), (4, 0)),
+    "beckon-b": ((-80, -30), (4, 0)),
+    "reach-down-l": ((-38, -30), (4, 0)),
+    "reach-down-r": ((-4, 0), (38, 30)),
+}
+POSES_ALL = {**POSES, **POSES_RICH}
+STANCES_RICH = ("crouch", "slump", "lean", "lean-r")  # crouch = thu mình/co rúm; slump = ngồi rũ; lean = nghiêng thân trái, lean-r = phải (quanh hông)
 
 # Đi bộ NHÌN CHÍNH DIỆN: chân nhấc lên (dịch lên 10 px, vào giữa 4 px), chân kia tựa đất.
 # Không xoay đối xứng (sẽ thành dang chân / khép chéo). [leg-l, leg-r]; leg-l = chân trái nhân vật (bên phải người xem).
@@ -207,6 +264,8 @@ class Rig:
         self.p = p
         self.pal = palette
         self.shadow = bool(p.get("shadow"))
+        self.noir = p.get("style") == "noir" and not self.shadow   # style "noir": đầu to, mắt to có ánh, bóng mặt/cổ/nếp áo (chỉ thêm)
+        self.rich = bool(p.get("rich")) or self.noir                 # gói biểu cảm/miệng/tư thế mở rộng
         self.missing: set[str] = set()
 
     def c(self, key: str | None, fallback: str = "ink") -> str:
@@ -222,6 +281,11 @@ class Rig:
     @property
     def scale(self) -> float:
         return float(self.p.get("scale", 1.0))
+
+    @property
+    def hs(self) -> float:
+        """Hệ số đầu: head_scale của archetype (× NOIR_HEAD nếu style noir)."""
+        return float(self.p.get("head_scale", 1.0)) * (NOIR_HEAD if self.noir else 1.0)
 
     @property
     def body_w(self) -> float:
@@ -241,7 +305,7 @@ class Rig:
 
     def crop(self, x0=None, y0=92, x1=None, y1=322) -> str:
         """viewBox cắt đầu + vai, đã tính scale quanh chân."""
-        hs = float(self.p.get("head_scale", 1.0))
+        hs = self.hs
         y0 = NECK_Y - (NECK_Y - y0) * hs
         x0 = CX - 90 * hs if x0 is None else x0
         x1 = CX + 90 * hs if x1 is None else x1
@@ -308,6 +372,11 @@ class Rig:
             f'<rect class="torso" x="{x:g}" y="300" width="{bw:g}" height="195" rx="26" fill="{robe}" stroke="{ink}" stroke-width="6"/>',
             f'<path class="collar" d="M {CX - 20} 302 L {CX} 338 L {CX + 20} 302 Z" fill="{skin}" stroke="{ink}" stroke-width="4" stroke-linejoin="round"/>',
         ]
+        if self.noir:
+            sk = self.c("skin_shade")
+            parts.append(f'<ellipse class="chin-shade" cx="{CX}" cy="284" rx="11" ry="9" fill="{sk}" opacity="0.7"/>')
+            parts.append(f'<path class="folds" d="M {x + 20:g} 352 q 7 30 3 62 M {x + bw - 20:g} 358 q -7 28 -3 56 M {CX - 4} 420 q 4 26 0 50" '
+                         f'stroke="{ink}" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0.32"/>')
         if self.p.get("sash"):
             parts.append(f'<rect class="sash" x="{x + 2:g}" y="424" width="{bw - 4:g}" height="16" fill="{self.c(self.p["sash"])}" stroke="{ink}" stroke-width="3"/>')
         if self.p.get("necklace") == "silver_lock":
@@ -338,6 +407,19 @@ class Rig:
             f'</g></g>'
         )
 
+    def rich_mouths(self, mline: str, mfill: str) -> str:
+        """Bốn hình miệng của gói rich. Mỗi hình gồm nhiều phần tử CÙNG class m-<tên> (CSS `.mouth *` ẩn hết, rồi bật theo class)."""
+        teeth, tongue = self.c("teeth"), self.c("tongue")
+        return (
+            f'<path class="m-scream" d="M -14 -8 Q 0 -15 14 -8 Q 19 20 0 28 Q -19 20 -14 -8 Z" fill="{mfill}" stroke="{mline}" stroke-width="4" stroke-linejoin="round"/>'
+            f'<ellipse class="m-scream" cx="0" cy="21" rx="9" ry="5.5" fill="{tongue}"/>'
+            f'<path class="m-grin" d="M -25 -6 Q 0 26 25 -6 Q 0 2 -25 -6 Z" fill="{mfill}" stroke="{mline}" stroke-width="4" stroke-linejoin="round"/>'
+            f'<path class="m-grin" d="M -20 -3 Q 0 8 20 -3 L 18 1 Q 0 12 -18 1 Z" fill="{teeth}"/>'
+            f'<rect class="m-gritted" x="-18" y="-6" width="36" height="13" rx="5" fill="{teeth}" stroke="{mline}" stroke-width="4"/>'
+            f'<path class="m-gritted" d="M -6 -6 v13 M 6 -6 v13 M -18 0.5 h36" stroke="{mline}" stroke-width="2.4" fill="none"/>'
+            f'<path class="m-wobble" d="M -17 3 q 4.25 -7 8.5 0 t 8.5 0 t 8.5 0 t 8.5 0" stroke="{mline}" stroke-width="4.5" stroke-linecap="round" fill="none"/>'
+        )
+
     def head(self) -> str:
         p = self.p
         sh = self.shadow
@@ -346,7 +428,7 @@ class Rig:
         hair = self.c(p.get("hair_color", "hair_black"))
         brow_col = self.c(p.get("brow_color", p.get("hair_color", "hair_black")))
         hy = 14 * float(p.get("hunch", 0))
-        hs = float(p.get("head_scale", 1.0))
+        hs = self.hs
         out = [f'<g class="head" transform="translate(0 {hy:g})">']
         if hs != 1.0:  # đầu to/nhỏ quanh gốc cổ (trẻ em: đầu to)
             out.append(f'<g class="head-scale" transform="translate({CX} {NECK_Y}) scale({hs:g}) translate({-CX} {-NECK_Y})">')
@@ -387,6 +469,11 @@ class Rig:
             out.append(f'<circle class="ear ear-{"r" if dx < 0 else "l"}" cx="{CX + dx}" cy="226" r="10" fill="{skin}" stroke="{ink}" stroke-width="4"/>')
         # mặt
         out.append(f'<ellipse class="face" cx="{CX}" cy="215" rx="58" ry="62" fill="{skin}" stroke="{ink}" stroke-width="6"/>')
+        if self.noir:  # bóng dưới cằm/hai má + bóng tóc đổ lên trán (phẳng, không gradient)
+            sk = self.c("skin_shade")
+            out.append(f'<path class="face-shade" d="M {CX - 50} 245 Q {CX} 296 {CX + 50} 245 Q {CX} 270 {CX - 50} 245 Z" fill="{sk}" opacity="0.34"/>')
+            if not hat:
+                out.append(f'<path class="brow-shade" d="M {CX - 55} 206 Q {CX - 40} 186 {CX} 184 Q {CX + 40} 186 {CX + 55} 206 Q {CX + 40} 194 {CX} 192 Q {CX - 40} 194 {CX - 55} 206 Z" fill="{sk}" opacity="0.4"/>')
         # tóc trước
         if hair_style in ("short", "bun", "pigtails", "long_tied", "bob", "long_loose") and not hat:
             out.append(
@@ -395,6 +482,8 @@ class Rig:
         elif hair_style == "topknot" and not hat:
             # tóc chỏm trán con nít
             out.append(f'<path class="hair-front" d="M {CX - 22} 175 Q {CX} 152 {CX + 22} 175 Q {CX} 190 {CX - 22} 175 Z" fill="{hair}" stroke="{ink}" stroke-width="4" stroke-linejoin="round"/>')
+        if self.noir and not hat and hair_style in ("short", "bun", "pigtails", "long_tied", "bob", "long_loose"):
+            out.append(f'<path class="hair-hi" d="M {CX - 36} 162 Q {CX - 8} 150 {CX + 24} 159" stroke="{self.c("hair_shine")}" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.75"/>')
         out.append('<g class="feat">')  # nét mặt: dịch ngang khi quay 3/4
         # nếp nhăn
         wr = int(p.get("wrinkles", 0))
@@ -408,14 +497,32 @@ class Rig:
             out.append(f'<path class="chk-r" d="M {CX - 32} 248 Q {CX - 26} 262 {CX - 18} 268" {w}/>')
             out.append(f'<path class="chk-l" d="M {CX + 32} 248 Q {CX + 26} 262 {CX + 18} 268" {w}/>')
         # mũi
-        out.append(f'<path d="M {CX - 5} 236 Q {CX} 242 {CX + 6} 236" stroke="{ink}" stroke-width="3.5" stroke-linecap="round" fill="none"/>')
+        if self.noir:
+            out.append(f'<path d="M {CX - 3} 240 Q {CX} 244 {CX + 4} 240" stroke="{ink}" stroke-width="3" stroke-linecap="round" fill="none"/>')
+        else:
+            out.append(f'<path d="M {CX - 5} 236 Q {CX} 242 {CX + 6} 236" stroke="{ink}" stroke-width="3.5" stroke-linecap="round" fill="none"/>')
         # mắt
-        eye_rx, eye_ry = (20, 22) if sh else (13, 15)
-        for side, ex in (("r", CX - 24), ("l", CX + 24)):
+        eye_rx, eye_ry = (20, 22) if sh else ((17, 21) if self.noir else (13, 15))
+        for side, ex in (("r", CX - (27 if self.noir else 24)), ("l", CX + (27 if self.noir else 24))):
             sclera = self.c("shadow_eye" if sh else "eye_white")
             pup = self.c("shadow_pupil" if sh else "pupil")
             pr = 6 if sh else 6.5
             cloud = (p.get("cloudy_eye") == side)
+            if self.noir:
+                iris = self.c(p.get("iris", "iris"))
+                shine = self.c("eye_shine")
+                out.append(
+                    f'<g class="eye eye-{side}">'
+                    f'<ellipse class="sclera" cx="{ex}" cy="222" rx="{eye_rx}" ry="{eye_ry}" fill="{sclera}" stroke="{ink}" stroke-width="5"/>'
+                    f'<g class="pupil"><circle cx="{ex}" cy="225" r="12.5" fill="{iris}"/><circle cx="{ex}" cy="225" r="{pr + 1.5}" fill="{pup}"/>'
+                    f'<circle cx="{ex - 4.5}" cy="219" r="4" fill="{shine}"/><circle cx="{ex + 4.5}" cy="231" r="2" fill="{shine}"/></g>'
+                    + (f'<circle class="cloud" cx="{ex}" cy="223" r="13" fill="{self.c("cloud")}" opacity="0.88"/>' if cloud else "")
+                    + f'<ellipse class="lid" cx="{ex}" cy="222" rx="{eye_rx + 2}" ry="{eye_ry + 2}" fill="{skin}"/>'
+                    f'<path class="lidline" d="M {ex - eye_rx} 224 Q {ex} 237 {ex + eye_rx} 224" stroke="{ink}" stroke-width="4.5" stroke-linecap="round" fill="none"/>'
+                    f'<path class="flick" d="M {ex + (-1 if side == "r" else 1) * (eye_rx - 1)} 214 l {(-1 if side == "r" else 1) * 8} -6" stroke="{ink}" stroke-width="4.5" stroke-linecap="round" fill="none"/>'
+                    f'</g>'
+                )
+                continue
             out.append(
                 f'<g class="eye eye-{side}">'
                 f'<ellipse class="sclera" cx="{ex}" cy="222" rx="{eye_rx}" ry="{eye_ry}" fill="{sclera}" stroke="{ink}" stroke-width="4"/>'
@@ -429,9 +536,19 @@ class Rig:
             sx = CX + 28 if p["scar"] == "l" else CX - 28
             out.append(f'<path class="scar scar-{p["scar"]}" d="M {sx - 4} 190 L {sx + 6} 206" stroke="{self.c("scar")}" stroke-width="3.4" stroke-linecap="round"/>')
         # mày
+        if not sh and self.noir:
+            out.append('<g transform="translate(0 -10)">')
         if not sh:
             out.append(f'<path class="brow brow-r" d="M {CX - 38} 200 Q {CX - 24} 192 {CX - 10} 200" stroke="{brow_col}" stroke-width="5.5" stroke-linecap="round" fill="none"/>')
             out.append(f'<path class="brow brow-l" d="M {CX + 10} 200 Q {CX + 24} 192 {CX + 38} 200" stroke="{brow_col}" stroke-width="5.5" stroke-linecap="round" fill="none"/>')
+        if not sh and self.noir:
+            out.append('</g>')
+        if self.rich:  # quầng thâm, má hồng, giọt mồ hôi — độ đậm do biến --bags/--blush/--sweat của cảm xúc
+            ey = 222 + (eye_ry + 4)
+            out.append(f'<path class="bags" d="M {CX - 24 - eye_rx} {ey} Q {CX - 24} {ey + 8} {CX - 24 + eye_rx} {ey} M {CX + 24 - eye_rx} {ey} Q {CX + 24} {ey + 8} {CX + 24 + eye_rx} {ey}" '
+                       f'stroke="{self.c("bag_shadow")}" stroke-width="4.5" stroke-linecap="round" fill="none"/>')
+            out.append(f'<ellipse class="blush" cx="{CX - 38}" cy="248" rx="12" ry="7" fill="{self.c("blush")}"/><ellipse class="blush" cx="{CX + 38}" cy="248" rx="12" ry="7" fill="{self.c("blush")}"/>')
+            out.append(f'<path class="sweat" d="M {CX + 50} 184 q 7 12 0 19 q -7 -7 0 -19 Z" fill="{self.c("sweat")}" stroke="{ink}" stroke-width="2.5" stroke-linejoin="round"/>')
         # nước mắt
         out.append(
             f'<path class="tears" d="M {CX - 30} 238 q -3 14 0 22 M {CX + 30} 238 q 3 14 0 22" stroke="#cfe6ee" stroke-width="5" stroke-linecap="round" fill="none"/>')
@@ -452,7 +569,8 @@ class Rig:
             f'<ellipse class="m-half" cx="0" cy="1" rx="11" ry="5.5" fill="{mfill}" stroke="{mline}" stroke-width="4"/>'
             f'<ellipse class="m-open" cx="0" cy="3" rx="12" ry="12" fill="{mfill}" stroke="{mline}" stroke-width="4"/>'
             f'<ellipse class="m-round" cx="0" cy="2" rx="7" ry="8" fill="{mfill}" stroke="{mline}" stroke-width="4"/>'
-            f'</g>'
+            + (self.rich_mouths(mline, mfill) if self.rich else "")
+            + '</g>'
         )
         # bóng tối phủ cả mặt (sau mắt/mày/miệng để mí mắt không nổi sáng hơn da)
         out.append(f'<ellipse class="shade" cx="{CX}" cy="215" rx="58" ry="62" fill="#000"/>')
@@ -600,7 +718,45 @@ class Rig:
             sel = f"{r}[data-pose='{name}']"
             lines.append(f"{sel} .leg-l{{transform:{tl_}}}")
             lines.append(f"{sel} .leg-r{{transform:{tr_}}}")
+        if self.rich:
+            lines += self.rich_css()
         return "\n".join(lines)
+
+    def rich_css(self) -> list[str]:
+        r = f".rig-{self.id}"
+        out = [f"{r} .bags{{opacity:var(--bags,0)}}", f"{r} .blush{{opacity:var(--blush,0)}}", f"{r} .sweat{{opacity:var(--sweat,0)}}"]
+        for name, e in EMOTIONS_RICH.items():
+            sel = f"{r}[data-emotion='{name}']"
+            out.append(
+                f"{sel}{{--byl:{e['byl']};--byr:{e['byr']};--br:{e['br']};--lid:{e['lid']};--ps:{e['ps']};--es:{e['es']};--shade:{e['shade']};"
+                f"--tear:{e['tear']};--mc:{e['mc']};--gx:{e['gx']}px;--bags:{e.get('bags', 0)};--blush:{e.get('blush', 0)};--sweat:{e.get('sweat', 0)}}}")
+            out.append(f"{sel}[data-mouth='auto'] .m-{e['mouth']}{{display:inline}}")
+            if e.get("mk"):
+                out.append(f"{sel} .m-closed{{transform:scaleY(var(--mc,.9)) rotate({e['mk']}deg)}}")
+        for m in MOUTHS_RICH:
+            out.append(f"{r}[data-mouth='{m}'] .m-{m}{{display:inline}}")
+        for name, ((ul, fl), (ur, fr)) in POSES_RICH.items():
+            sel = f"{r}[data-pose='{name}']"
+            out.append(f"{sel} .arm-l{{transform:rotate(calc(var(--ik-ul,{ul}) * 1deg))}}")
+            out.append(f"{sel} .fore-l{{transform:rotate(calc(var(--ik-fl,{fl}) * 1deg))}}")
+            out.append(f"{sel} .arm-r{{transform:rotate(calc(var(--ik-ur,{ur}) * 1deg))}}")
+            out.append(f"{sel} .fore-r{{transform:rotate(calc(var(--ik-fr,{fr}) * 1deg))}}")
+        # dáng thân mới. --lean (độ) nghiêng thân trên quanh hông; generator có thể đặt --lean riêng (thắng giá trị này vì inline style)
+        out += [
+            f"{r}[data-stance='crouch'] .legs,{r}[data-stance='slump'] .legs{{display:none}}",
+            f"{r}[data-stance='crouch'] .lap,{r}[data-stance='slump'] .lap{{display:inline}}",
+            f"{r}[data-stance='crouch'] .kfoot{{display:inline}}",
+            f"{r}[data-stance='crouch'] .lap{{transform:translateY(-22px)}}",
+            f"{r}[data-stance='crouch'] .body{{transform:translateY(52px)}}",
+            f"{r}[data-stance='slump'] .body{{transform:translateY(56px)}}",
+            f"{r}[data-stance='crouch']{{--lean:16}}",
+            f"{r}[data-stance='slump']{{--lean:14}}",
+            f"{r}[data-stance='lean']{{--lean:-12}}",
+            f"{r}[data-stance='lean-r']{{--lean:12}}",
+        ]
+        if self.noir:  # nhắm mắt: hiện nét mí; chỉ hiện khi mí gần khép
+            out.append(f"{r} .lidline{{opacity:clamp(0,calc((var(--lid,0) - .8) * 5),1)}}")
+        return out
 
     # ---- tổng hợp --------------------------------------------------------
     def inner(self, state: dict) -> str:
@@ -663,7 +819,7 @@ def bounds_errors(rig: Rig) -> list[str]:
             errs.append(f"{rig.id}: {label} tràn viewBox {VB_W}x{VB_H} (x {ax0:.0f}..{ax1:.0f}, y {ay0:.0f}..{ay1:.0f})")
 
     for stance, dy in (("stand", 0.0), ("sit", 56.0)):
-        for name, ((ul, fl), (ur, fr)) in POSES.items():
+        for name, ((ul, fl), (ur, fr)) in (POSES_ALL if rig.rich else POSES).items():
             for side, (u, f) in (("l", (ul, fl)), ("r", (ur, fr))):
                 sx, sy = rig.shoulder(side)
                 e = _rot(elbow, u)
@@ -678,6 +834,8 @@ def bounds_errors(rig: Rig) -> list[str]:
     half = max(bw / 2 + 4, 70.0, 75.0 if p.get("hair") == "pigtails" else (62.5 if p.get("hair") == "bun" else 0))
     right = CX + (100.0 if p.get("headband") else half)
     # đầu bị dời xuống 14*hunch (head()), thân thì không → kiểm riêng để không báo tràn oan ở scale lớn
+    if rig.noir:  # đầu to quanh gốc cổ: nới khung kiểm
+        top, half, right = NECK_Y - (NECK_Y - top) * rig.hs, half * rig.hs, CX + (100.0 * rig.hs if p.get("headband") else half * rig.hs)
     check("đầu", CX - half, top + hunch, right, 330.0 + hunch)
     check("thân", CX - (bw / 2 + 4), 300.0, CX + (bw / 2 + 4), 590.0)
     return errs
@@ -738,6 +896,16 @@ def sheet_html(rig: Rig, emotions: list[str]) -> str:
             ("tilt", {"stance": "tilt", "emotion": "shocked", "pose": "raise-both"}),
             ("lie (ngất)", {"stance": "lie", "emotion": "calm"})]
     cells_a = "".join(f'<figure class="tall">{rig.svg(st)}<figcaption>{n}</figcaption></figure>' for n, st in acts)
+    rich_html = ""
+    if rig.rich:
+        ce = "".join(f'<figure>{rig.svg({"emotion": e}, rig.crop())}<figcaption>{e}</figcaption></figure>' for e in EMOTIONS_RICH)
+        cm = "".join(f'<figure>{rig.svg({"emotion": "calm", "mouth": m}, rig.crop())}<figcaption>mouth: {m}</figcaption></figure>' for m in MOUTHS_RICH)
+        cp = "".join(f'<figure class="tall">{rig.svg({"pose": n, "emotion": "focused"})}<figcaption>{n}</figcaption></figure>' for n in POSES_RICH)
+        cs = "".join(f'<figure class="tall">{rig.svg({"stance": n, "emotion": "afraid", "pose": "hug-self" if n == "crouch" else "idle"})}<figcaption>stance: {n}</figcaption></figure>' for n in STANCES_RICH)
+        rich_html = (f'<h2>RICH · biểu cảm ({len(EMOTIONS_RICH)})</h2><div class="grid">{ce}</div>'
+                     f'<h2>RICH · hình miệng</h2><div class="grid">{cm}</div>'
+                     f'<h2>RICH · tư thế tay ({len(POSES_RICH)})</h2><div class="grid">{cp}</div>'
+                     f'<h2>RICH · dáng thân</h2><div class="grid">{cs}</div>')
     meta = f"{esc(ch.get('name', rig.id))} · giọng {esc(str(ch.get('voice', '?')))} · {esc(ch.get('design', ''))}"
     return f"""<!doctype html><html lang="vi"><meta charset="utf-8">
 <style>
@@ -757,7 +925,7 @@ figcaption{{font-size:12px;opacity:.85;margin-top:2px}}
 <h2>Hình miệng</h2><div class="grid">{cells_m}</div>
 <h2>Tư thế</h2><div class="grid">{cells_p}</div>
 <h2>Góc nhìn 3/4 (view)</h2><div class="grid">{cells_v}</div>
-<h2>Hành động: quỳ, lạy, chạy, ôm đầu, đổ người, ngất</h2><div class="grid">{cells_a}</div></html>"""
+<h2>Hành động: quỳ, lạy, chạy, ôm đầu, đổ người, ngất</h2><div class="grid">{cells_a}</div>{rich_html}</html>"""
 
 
 def lineup_html(rigs: list[Rig]) -> str:
@@ -800,7 +968,7 @@ def main() -> int:
     cat_file = args.library / "rigs" / "archetypes.json"
     catalog = json.loads(cat_file.read_text(encoding="utf-8")) if cat_file.exists() else {}
     vocab = bible.get("emotion_vocab") or list(EMOTIONS)
-    unknown = [e for e in vocab if e not in EMOTIONS]
+    unknown = [e for e in vocab if e not in EMOTIONS and e not in EMOTIONS_RICH]
     if unknown:
         print(f"LỖI: emotion_vocab có giá trị rig chưa hỗ trợ: {unknown}", file=sys.stderr)
         return 1
@@ -847,8 +1015,9 @@ def main() -> int:
             "embed": "nested-svg-only", "pivots": rig.pivots(),
             "archetype": rig.p.get("archetype"), "outfit": rig.p.get("outfit"),
             "states": {
-                "emotion": list(EMOTIONS), "mouth": ["auto", "closed", "half", "open", "round"],
-                "pose": list(POSES), "stance": list(STANCES), "gaze": list(GAZE),
+                "emotion": list(EMOTIONS) + (list(EMOTIONS_RICH) if rig.rich else []),
+                "mouth": ["auto", "closed", "half", "open", "round"] + (list(MOUTHS_RICH) if rig.rich else []),
+                "pose": list(POSES) + (list(POSES_RICH) if rig.rich else []), "stance": list(STANCES) + (list(STANCES_RICH) if rig.rich else []), "gaze": list(GAZE),
                 "blink": [0, 1], "khan": ["on", "off"], "view": list(VIEWS),
             },
         }

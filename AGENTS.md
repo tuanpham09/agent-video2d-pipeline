@@ -62,6 +62,7 @@ Hướng dẫn vận hành chi tiết (thứ tự làm việc, nhân vật di ch
 - `check_scenery.py --project projects/<slug>` — bối cảnh lặp / trong-ngoài / ngày-đêm sai / tương tác nghèo (mục trên).
 - `frame_audit.py --project projects/<slug>` — dựng, chụp khung ở mọi mốc beat, đo (nhân vật có di chuyển thật, đạo cụ trong khung, khung tối/trùng), ghép ảnh → **mở ảnh xem**, sửa, chạy lại trước khi báo xong.
 - (tuỳ chọn) `look: "cinematic"` trong shotlist — nâng chất lượng hình (ánh sáng, bóng, không khí), mặc định tắt: [`look-fx-guide.md`](.agents/skills/video-pipeline/references/look-fx-guide.md).
+- (tuỳ chọn) rig `"rich": true` / `"style": "noir"` — thêm biểu cảm, tư thế, dáng thân, kiểu vẽ mắt/bóng đẹp hơn cho phim ma, mặc định tắt: [`rig-rich-noir-guide.md`](.agents/skills/video-pipeline/references/rig-rich-noir-guide.md).
 
 ## 1. Bắt đầu ở đâu
 

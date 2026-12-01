@@ -19,7 +19,6 @@
     "cloud": "#c9d6d8",
     "tear": "#cfe6ee",
     "khan_white": "#f4f1ea",
-
     "wood_light": "#8a6a47",
     "wood": "#6b4d31",
     "wood_dark": "#3e2a1a",
@@ -52,7 +51,6 @@
     "screen_call": "#1f3a4d",
     "ok_green": "#3fae5a",
     "end_red": "#d0332b",
-
     "sky_night": "#121b22",
     "sky_night_low": "#1d2b31",
     "sky_dawn": "#8aa0a6",
@@ -77,6 +75,16 @@
     "light_dawn": "#ffd9a0",
     "light_day": "#fff4d6",
     "light_cold": "#5c7fa8",
-    "vignette": "#000000"
+    "vignette": "#000000",
+    "iris": "#5a3a24",
+    "iris_cold": "#3d5566",
+    "eye_shine": "#ffffff",
+    "blush": "#e07a66",
+    "sweat": "#bfe3f0",
+    "bag_shadow": "#6b3d3a",
+    "skin_shade": "#a8683f",
+    "teeth": "#f3eee2",
+    "tongue": "#b4483f",
+    "hair_shine": "#5a463a"
   }
 }

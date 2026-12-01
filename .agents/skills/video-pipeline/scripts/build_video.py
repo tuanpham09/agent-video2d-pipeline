@@ -38,7 +38,7 @@ import library as L
 from timing_lib import beat_time, sentence_ends  # noqa: E402
 from behaviors import expand_shot  # noqa: E402
 import ik  # noqa: E402
-from build_rig import POSES  # noqa: E402
+from build_rig import POSES_ALL as POSES  # noqa: E402
 
 W, H = 1920, 1080
 ZOOM = {"wide": 1.0, "medium": 1.6, "close": 2.4, "macro": 3.2, "ots": 1.8}
