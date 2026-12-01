@@ -1,0 +1,759 @@
+{
+ "_doc": "Từ vựng đồ vật/bối cảnh THƯỜNG gặp trong truyện drama nhưng library chưa có. asset_scan.py dùng để báo THIẾU + gợi ý clone gần nhất. Thêm từ khi gặp thiếu mới. Id ở đây là id gợi ý khi tạo mới.",
+ "items": {
+  "nhan_cuoi": {
+   "kind": "prop",
+   "terms": [
+    "nhẫn",
+    "nhẫn cưới",
+    "nhẫn kim cương"
+   ],
+   "hint": "vật nhỏ cầm tay, macro",
+   "clone": "smartphone",
+   "states": [
+    "on_hand",
+    "in_box",
+    "dropped"
+   ],
+   "tags": [
+    "modern",
+    "romance"
+   ]
+  },
+  "hop_dong": {
+   "kind": "prop",
+   "terms": [
+    "hợp đồng",
+    "giấy tờ",
+    "văn bản",
+    "giấy ủy quyền",
+    "đơn ly hôn",
+    "giấy ly hôn",
+    "giấy khai sinh",
+    "sổ đỏ",
+    "sổ hộ khẩu"
+   ],
+   "hint": "tờ giấy có chữ ký, có nhiều state (trống/đã ký/xé)",
+   "clone": "bamboo_tray",
+   "states": [
+    "blank",
+    "signed",
+    "torn"
+   ],
+   "tags": [
+    "document"
+   ]
+  },
+  "di_chuc": {
+   "kind": "prop",
+   "terms": [
+    "di chúc",
+    "chúc thư"
+   ],
+   "hint": "tờ giấy cuộn/gấp, lộ ra ở cao trào",
+   "clone": "bamboo_tray",
+   "states": [
+    "folded",
+    "open",
+    "burned"
+   ],
+   "tags": [
+    "document",
+    "feud"
+   ]
+  },
+  "phong_bi": {
+   "kind": "prop",
+   "terms": [
+    "phong bì",
+    "bì thư",
+    "lá thư",
+    "bức thư",
+    "thư tay"
+   ],
+   "hint": "phong bì kèm tiền/thư",
+   "clone": "bamboo_tray",
+   "states": [
+    "sealed",
+    "open",
+    "empty"
+   ],
+   "tags": [
+    "document"
+   ]
+  },
+  "tien": {
+   "kind": "prop",
+   "terms": [
+    "tiền",
+    "xấp tiền",
+    "tiền mặt",
+    "tờ tiền",
+    "tiền phúng",
+    "tiền lì xì"
+   ],
+   "hint": "xấp tiền mặt",
+   "clone": "bamboo_tray",
+   "states": [
+    "stack",
+    "scattered",
+    "counted"
+   ],
+   "tags": [
+    "money"
+   ]
+  },
+  "the_ngan_hang": {
+   "kind": "prop",
+   "terms": [
+    "thẻ ngân hàng",
+    "sổ tiết kiệm",
+    "chuyển khoản",
+    "tài khoản"
+   ],
+   "hint": "thẻ/sổ nhỏ",
+   "clone": "smartphone",
+   "states": [
+    "normal"
+   ],
+   "tags": [
+    "money",
+    "modern"
+   ]
+  },
+  "may_ghi_am": {
+   "kind": "prop",
+   "terms": [
+    "máy ghi âm",
+    "ghi âm",
+    "camera",
+    "máy quay",
+    "camera giám sát"
+   ],
+   "hint": "thiết bị nhỏ có đèn đỏ",
+   "clone": "smartphone",
+   "states": [
+    "off",
+    "recording"
+   ],
+   "tags": [
+    "modern",
+    "evidence"
+   ]
+  },
+  "laptop": {
+   "kind": "prop",
+   "terms": [
+    "laptop",
+    "máy tính",
+    "máy tính xách tay",
+    "màn hình máy tính"
+   ],
+   "hint": "laptop trên bàn",
+   "clone": "smartphone",
+   "states": [
+    "closed",
+    "open",
+    "screen_on"
+   ],
+   "tags": [
+    "modern",
+    "office"
+   ]
+  },
+  "ban_lam_viec": {
+   "kind": "prop",
+   "terms": [
+    "bàn làm việc",
+    "bàn giấy",
+    "bàn họp"
+   ],
+   "hint": "nội thất văn phòng",
+   "clone": "ancestral_altar",
+   "states": [
+    "normal"
+   ],
+   "tags": [
+    "office",
+    "furniture"
+   ]
+  },
+  "ghe": {
+   "kind": "prop",
+   "terms": [
+    "ghế",
+    "cái ghế",
+    "ghế gỗ",
+    "ghế đẩu",
+    "ghế sofa"
+   ],
+   "hint": "nội thất để ngồi, hỗ trợ stance sit",
+   "clone": "bamboo_bed",
+   "states": [
+    "normal",
+    "fallen"
+   ],
+   "tags": [
+    "furniture"
+   ]
+  },
+  "ban_an": {
+   "kind": "prop",
+   "terms": [
+    "bàn ăn",
+    "mâm cơm",
+    "bữa cơm",
+    "bát cơm",
+    "bát đũa",
+    "chén bát",
+    "nồi cơm",
+    "nồi canh",
+    "đĩa thức ăn"
+   ],
+   "hint": "mâm cơm có thức ăn, nhiều state (đầy/đã ăn/đổ)",
+   "clone": "bamboo_tray",
+   "states": [
+    "full",
+    "half",
+    "spilled"
+   ],
+   "tags": [
+    "family",
+    "food"
+   ]
+  },
+  "dao": {
+   "kind": "prop",
+   "terms": [
+    "con dao",
+    "dao phay",
+    "cái kéo",
+    "dao găm",
+    "con dao phay"
+   ],
+   "hint": "vật sắc nhọn, cảnh căng",
+   "clone": "betel_mortar",
+   "states": [
+    "held",
+    "dropped"
+   ],
+   "tags": [
+    "weapon",
+    "tool"
+   ]
+  },
+  "guong": {
+   "kind": "prop",
+   "terms": [
+    "gương",
+    "tấm gương",
+    "cái gương",
+    "soi gương"
+   ],
+   "hint": "gương soi, phản chiếu",
+   "clone": "ancestral_altar",
+   "states": [
+    "normal",
+    "cracked"
+   ],
+   "tags": [
+    "furniture",
+    "horror"
+   ]
+  },
+  "anh_chup": {
+   "kind": "prop",
+   "terms": [
+    "bức ảnh",
+    "tấm ảnh",
+    "ảnh cưới",
+    "ảnh gia đình",
+    "khung ảnh"
+   ],
+   "hint": "ảnh trong khung",
+   "clone": "ancestral_altar",
+   "states": [
+    "normal",
+    "torn",
+    "blank"
+   ],
+   "tags": [
+    "photo"
+   ]
+  },
+  "vali": {
+   "kind": "prop",
+   "terms": [
+    "vali",
+    "va li",
+    "túi xách",
+    "balo",
+    "bọc quần áo",
+    "hành lý",
+    "túi đồ"
+   ],
+   "hint": "hành lý khi bị đuổi/ra đi",
+   "clone": "clay_jar",
+   "states": [
+    "closed",
+    "open",
+    "dropped"
+   ],
+   "tags": [
+    "travel"
+   ]
+  },
+  "xe_may": {
+   "kind": "prop",
+   "terms": [
+    "xe máy",
+    "ô tô",
+    "xe hơi",
+    "taxi",
+    "xe cứu thương"
+   ],
+   "hint": "phương tiện; thường là cutaway/bối cảnh",
+   "clone": "bamboo_bed",
+   "states": [
+    "parked",
+    "moving"
+   ],
+   "tags": [
+    "vehicle"
+   ]
+  },
+  "chau_nuoc": {
+   "kind": "prop",
+   "terms": [
+    "chậu nước",
+    "thau nước",
+    "xô nước",
+    "cái chậu",
+    "chậu quần áo",
+    "giặt đồ"
+   ],
+   "hint": "việc nhà bị bóc lột",
+   "clone": "bamboo_tray",
+   "states": [
+    "full",
+    "spilled"
+   ],
+   "tags": [
+    "housework"
+   ]
+  },
+  "choi_chuoi": {
+   "kind": "prop",
+   "terms": [
+    "chổi",
+    "cái chổi",
+    "cây chổi",
+    "lau nhà",
+    "giẻ lau",
+    "cây lau"
+   ],
+   "hint": "đồ dọn dẹp",
+   "clone": "betel_mortar",
+   "states": [
+    "held"
+   ],
+   "tags": [
+    "housework"
+   ]
+  },
+  "thuoc": {
+   "kind": "prop",
+   "terms": [
+    "viên thuốc",
+    "lọ thuốc",
+    "bát thuốc",
+    "thuốc độc",
+    "đơn thuốc"
+   ],
+   "hint": "lọ/bát thuốc",
+   "clone": "clay_jar",
+   "states": [
+    "full",
+    "empty",
+    "spilled"
+   ],
+   "tags": [
+    "medical"
+   ]
+  },
+  "giuong_benh": {
+   "kind": "prop",
+   "terms": [
+    "giường bệnh",
+    "truyền nước",
+    "bình truyền",
+    "máy thở",
+    "áo bệnh nhân"
+   ],
+   "hint": "giường bệnh viện",
+   "clone": "bamboo_bed",
+   "states": [
+    "empty",
+    "occupied"
+   ],
+   "tags": [
+    "hospital"
+   ]
+  },
+  "bua": {
+   "kind": "prop",
+   "terms": [
+    "lá bùa",
+    "bùa",
+    "bùa yêu",
+    "bùa ngải",
+    "bùa hộ mệnh",
+    "nhang bùa",
+    "giấy bùa"
+   ],
+   "hint": "lá bùa vàng viết chữ (không dùng text), cuộn/dán",
+   "clone": "mourning_cloth",
+   "states": [
+    "folded",
+    "stuck",
+    "burned"
+   ],
+   "tags": [
+    "ritual",
+    "charm"
+   ]
+  },
+  "tuong_phat": {
+   "kind": "prop",
+   "terms": [
+    "tượng phật",
+    "bát nhang chùa"
+   ],
+   "hint": "đồ thờ chùa",
+   "clone": "incense_burner",
+   "states": [
+    "normal"
+   ],
+   "tags": [
+    "ritual",
+    "temple"
+   ]
+  },
+  "bat_cung": {
+   "kind": "prop",
+   "terms": [
+    "bát cúng",
+    "bát gạo",
+    "đĩa trái cây",
+    "mâm ngũ quả",
+    "hoa quả",
+    "hương hoa"
+   ],
+   "hint": "đồ cúng nhỏ",
+   "clone": "bamboo_tray",
+   "states": [
+    "full",
+    "empty"
+   ],
+   "tags": [
+    "ritual"
+   ]
+  },
+  "co": {
+   "kind": "prop",
+   "terms": [
+    "lá cờ",
+    "cờ",
+    "băng rôn",
+    "vòng hoa",
+    "vòng hoa tang",
+    "hoa cưới",
+    "bó hoa"
+   ],
+   "hint": "hoa/cờ trang trí",
+   "clone": "mourning_cloth",
+   "states": [
+    "normal"
+   ],
+   "tags": [
+    "decor"
+   ]
+  },
+  "vay_cuoi": {
+   "kind": "prop",
+   "terms": [
+    "váy cưới",
+    "áo dài",
+    "áo cưới",
+    "vest",
+    "bộ vest",
+    "áo sơ mi",
+    "đồng phục"
+   ],
+   "hint": "đây là TRANG PHỤC → thêm outfit trong archetypes.json, không phải đạo cụ",
+   "clone": "",
+   "states": [],
+   "tags": [
+    "outfit"
+   ]
+  },
+  "quan_tai": {
+   "kind": "prop",
+   "terms": [
+    "quan tài",
+    "áo quan",
+    "hòm",
+    "linh cữu"
+   ],
+   "hint": "quan tài, cảnh tang",
+   "clone": "bamboo_bed",
+   "states": [
+    "closed",
+    "open"
+   ],
+   "tags": [
+    "funeral"
+   ]
+  },
+  "den_pin": {
+   "kind": "prop",
+   "terms": [
+    "đèn pin",
+    "đèn điện",
+    "bóng đèn",
+    "công tắc",
+    "đèn ngủ"
+   ],
+   "hint": "nguồn sáng hiện đại",
+   "clone": "oil_lamp",
+   "states": [
+    "on",
+    "off",
+    "flicker"
+   ],
+   "tags": [
+    "lighting",
+    "modern"
+   ]
+  },
+  "cay_gay": {
+   "kind": "prop",
+   "terms": [
+    "cây gậy",
+    "cái roi",
+    "thước kẻ"
+   ],
+   "hint": "vật đánh/tựa",
+   "clone": "betel_mortar",
+   "states": [
+    "held"
+   ],
+   "tags": [
+    "tool",
+    "abuse"
+   ]
+  },
+  "dien_thoai_ban": {
+   "kind": "prop",
+   "terms": [
+    "tivi",
+    "ti vi",
+    "tủ lạnh",
+    "điều hoà",
+    "bàn thờ phật"
+   ],
+   "hint": "đồ gia dụng",
+   "clone": "ancestral_altar",
+   "states": [
+    "on",
+    "off"
+   ],
+   "tags": [
+    "appliance"
+   ]
+  },
+  "benh_vien": {
+   "kind": "location",
+   "terms": [
+    "bệnh viện",
+    "phòng cấp cứu",
+    "phòng bệnh",
+    "hành lang bệnh viện",
+    "phòng mổ"
+   ],
+   "hint": "hành lang/phòng bệnh trắng, đèn huỳnh quang",
+   "clone": "phong_khach",
+   "tags": [
+    "interior",
+    "hospital"
+   ]
+  },
+  "cong_ty": {
+   "kind": "location",
+   "terms": [
+    "công ty",
+    "văn phòng",
+    "phòng họp",
+    "phòng giám đốc",
+    "tòa nhà",
+    "sảnh công ty"
+   ],
+   "hint": "văn phòng hiện đại",
+   "clone": "phong_khach",
+   "tags": [
+    "interior",
+    "office"
+   ]
+  },
+  "nha_hang": {
+   "kind": "location",
+   "terms": [
+    "nhà hàng",
+    "quán ăn",
+    "quán cà phê",
+    "tiệc",
+    "bàn tiệc",
+    "tiệc cưới",
+    "sảnh cưới"
+   ],
+   "hint": "không gian tiệc/quán",
+   "clone": "phong_khach",
+   "tags": [
+    "interior",
+    "event"
+   ],
+   "exclude": [
+    "nhà hàng xóm",
+    "hàng xóm"
+   ]
+  },
+  "dam_cuoi": {
+   "kind": "location",
+   "terms": [
+    "đám cưới",
+    "lễ cưới",
+    "lễ đường",
+    "cổng hoa",
+    "sân khấu cưới"
+   ],
+   "hint": "sân khấu cưới/rạp cưới",
+   "clone": "san_nha",
+   "tags": [
+    "event"
+   ]
+  },
+  "toa_an": {
+   "kind": "location",
+   "terms": [
+    "tòa án",
+    "phiên tòa",
+    "phòng xử",
+    "đồn công an",
+    "công an",
+    "phường",
+    "ủy ban"
+   ],
+   "hint": "công sở",
+   "clone": "phong_khach",
+   "tags": [
+    "interior",
+    "official"
+   ]
+  },
+  "khach_san": {
+   "kind": "location",
+   "terms": [
+    "khách sạn",
+    "nhà nghỉ",
+    "phòng khách sạn",
+    "sảnh khách sạn"
+   ],
+   "hint": "phòng khách sạn",
+   "clone": "phong_ngu",
+   "tags": [
+    "interior"
+   ]
+  },
+  "cua_hang": {
+   "kind": "location",
+   "terms": [
+    "cửa hàng",
+    "siêu thị",
+    "quầy hàng",
+    "tiệm vàng"
+   ],
+   "hint": "cửa hàng/chợ",
+   "clone": "san_nha",
+   "tags": [
+    "exterior"
+   ]
+  },
+  "duong_pho": {
+   "kind": "location",
+   "terms": [
+    "đường phố",
+    "ngã tư",
+    "vỉa hè",
+    "đường làng",
+    "con đường",
+    "đường quê",
+    "bến xe",
+    "sân bay",
+    "ga tàu"
+   ],
+   "hint": "đường/giao thông",
+   "clone": "toan_canh_lang",
+   "tags": [
+    "exterior"
+   ]
+  },
+  "can_ho": {
+   "kind": "location",
+   "terms": [
+    "căn hộ",
+    "chung cư",
+    "nhà phố",
+    "biệt thự",
+    "phòng khách nhà giàu"
+   ],
+   "hint": "nhà hiện đại",
+   "clone": "phong_khach",
+   "tags": [
+    "interior",
+    "modern"
+   ]
+  },
+  "nha_chong": {
+   "kind": "location",
+   "terms": [
+    "nhà chồng",
+    "nhà mẹ chồng",
+    "nhà bố mẹ chồng",
+    "nhà thông gia"
+   ],
+   "hint": "thường là phong_khach/nha_bep của nhà chồng — dùng lại và đặt tên location theo nhà",
+   "clone": "phong_khach",
+   "tags": [
+    "interior",
+    "family"
+   ]
+  },
+  "ban_tho_tien": {
+   "kind": "location",
+   "terms": [
+    "nhà tù",
+    "trại giam",
+    "nhà kho",
+    "hầm",
+    "tầng hầm",
+    "gác mái",
+    "chuồng"
+   ],
+   "hint": "không gian kín u tối",
+   "clone": "nha_hoang",
+   "tags": [
+    "interior"
+   ]
+  }
+ }
+}

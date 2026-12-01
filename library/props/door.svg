@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 560" data-lib-id="door" data-lib-kind="prop" role="img" aria-label="Cửa gỗ một cánh">
+<title>door — cửa gỗ một cánh, bản lề bên trái, đóng/hé/nửa/mở</title>
+<defs><linearGradient id="door-spill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--pal-light_cold)" stop-opacity=".0"/><stop offset="1" stop-color="var(--pal-light_cold)" stop-opacity=".5"/></linearGradient></defs>
+<style>
+.prop-door .st{display:none}
+.prop-door[data-state='closed'] .st-closed,.prop-door[data-state='crack'] .st-crack,.prop-door[data-state='half'] .st-half,.prop-door[data-state='open'] .st-open{display:inline}
+.prop-door .spill{display:none}
+.prop-door[data-state='crack'] .spill,.prop-door[data-state='half'] .spill,.prop-door[data-state='open'] .spill{display:inline}
+</style>
+<g class="prop prop-door" data-state="closed">
+  <rect x="14" y="14" width="232" height="546" rx="6" fill="var(--pal-wood_black)" stroke="var(--pal-ink)" stroke-width="5"/>
+  <rect x="36" y="36" width="188" height="504" fill="var(--pal-shadow)"/>
+  <path class="spill" d="M36 540 L224 540 L224 300 L36 300 Z" fill="url(#door-spill)"/>
+  <g class="st st-closed"><path d="M36.0 36.0 L224.0 36.0 L224.0 540.0 L36.0 540.0 Z" fill="var(--pal-wood)" stroke="var(--pal-ink)" stroke-width="5" stroke-linejoin="round"/><path d="M62.3 71.3 L197.7 71.3 L197.7 257.8 L62.3 257.8 Z" fill="var(--pal-wood_dark)" stroke="var(--pal-ink)" stroke-width="3" stroke-linejoin="round"/><path d="M62.3 298.1 L197.7 298.1 L197.7 504.7 L62.3 504.7 Z" fill="var(--pal-wood_dark)" stroke="var(--pal-ink)" stroke-width="3" stroke-linejoin="round"/><circle cx="197.7" cy="313.2" r="9" fill="var(--pal-brass)" stroke="var(--pal-ink)" stroke-width="3"/></g><g class="st st-crack"><path d="M36.0 36.0 L204.0 46.0 L204.0 532.0 L36.0 540.0 Z" fill="var(--pal-wood)" stroke="var(--pal-ink)" stroke-width="5" stroke-linejoin="round"/><path d="M59.5 72.5 L180.5 78.8 L180.5 259.5 L59.5 258.1 Z" fill="var(--pal-wood_dark)" stroke="var(--pal-ink)" stroke-width="3" stroke-linejoin="round"/><path d="M59.5 298.2 L180.5 298.6 L180.5 498.9 L59.5 503.8 Z" fill="var(--pal-wood_dark)" stroke="var(--pal-ink)" stroke-width="3" stroke-linejoin="round"/><circle cx="180.5" cy="313.3" r="9" fill="var(--pal-brass)" stroke="var(--pal-ink)" stroke-width="3"/></g><g class="st st-half"><path d="M36.0 36.0 L150.0 70.0 L150.0 506.0 L36.0 540.0 Z" fill="var(--pal-wood)" stroke="var(--pal-ink)" stroke-width="5" stroke-linejoin="round"/><path d="M52.0 75.4 L134.0 96.4 L134.0 261.3 L52.0 258.3 Z" fill="var(--pal-wood_dark)" stroke="var(--pal-ink)" stroke-width="3" stroke-linejoin="round"/><path d="M52.0 297.9 L134.0 296.9 L134.0 479.6 L52.0 500.6 Z" fill="var(--pal-wood_dark)" stroke="var(--pal-ink)" stroke-width="3" stroke-linejoin="round"/><circle cx="134.0" cy="310.3" r="9" fill="var(--pal-brass)" stroke="var(--pal-ink)" stroke-width="3"/></g><g class="st st-open"><path d="M36.0 36.0 L92.0 96.0 L92.0 478.0 L36.0 540.0 Z" fill="var(--pal-wood)" stroke="var(--pal-ink)" stroke-width="5" stroke-linejoin="round"/><path d="M43.8 78.5 L84.2 115.5 L84.2 263.2 L43.8 258.6 Z" fill="var(--pal-wood_dark)" stroke="var(--pal-ink)" stroke-width="3" stroke-linejoin="round"/><path d="M43.8 297.6 L84.2 295.1 L84.2 458.7 L43.8 497.2 Z" fill="var(--pal-wood_dark)" stroke="var(--pal-ink)" stroke-width="3" stroke-linejoin="round"/></g>
+  <rect x="14" y="14" width="232" height="22" fill="var(--pal-wood_black)" stroke="var(--pal-ink)" stroke-width="5"/>
+</g>
+</svg>

@@ -1,0 +1,28 @@
+{
+ "_doc": "sha256 của rig SVG dựng từ tham số cast (library.py cast-verify). Cập nhật bằng --update SAU KHI đã xem ảnh so sánh.",
+ "rigs": {
+  "ba_cu_nau_song": "df6c8f3312368d86787108b78e0b493cc895ccdc299ac1aba27b0ded357baf27",
+  "be_gai_5_tuoi_do_tang": "66c864eb0ef91d2c45ff1f6c37fda153a5abd2cccec2791fb6257494c0314bee",
+  "be_trai_lang": "6cc78100e31a2ca8b385fddd6542a415a70697205f3d0fefa19f7ebf78bb6e8f",
+  "bong_den_mat_trang": "f4cc8152e150ddd14299788ab71349201aece475cc6cec6fbc2d8accd000ee0f",
+  "co_gai_lang": "79bec7b4f7f11e3c9e81ae8689366ae2cf2761890626b41fe1cdc6346a64f7a2",
+  "co_gai_toc_ngang_ao_thuong": "7d2cd26b511088d8ea43296c8832b098b1a1abf94054e29176a08da655842a2e",
+  "co_gai_tre_buoi_toc_do_tang": "7d09598efa906be0829dba3726dbfaa4a9d52689b4755eb6187f8ee6ea94ff5e",
+  "dan_lang_nam_non_la": "0c1be50be6200258dff1b88572e1eeee3350cb6aada7cf1fd20654f509ae1c54",
+  "dan_lang_nu_non_la": "f51b33e60c47de4fd2b21e8377395fc2a6c04884357f5ebde6d53c5129a57311",
+  "hon_nam_do_tang": "52bea103253a0da7cbad52911f1990f6575a276863602a4b62f229563eec7105",
+  "ma_da": "ce5a630e265a7a199e62d537ee5ffcb1ed73c7661fc50b779502eba1db1d3e47",
+  "ma_nu_ao_trang": "1a69fc3e6f169a0f4f618630a29b6fff2da86100d4c5e49048f0e2958b27440e",
+  "ma_tre_em": "3af41ddad3fd63d2164e77edc4b566a641b1c5e3afa1f5d8f6cc089bc38b82f4",
+  "nam_gay_ria_do_tang": "45bd66af62923961f22bef7a1b37a40befd7d5003bfc0a5904fb481ad8911f70",
+  "nam_rau_ao_thuong": "b2f78693b0c3fcd3bac7e24f9894f2a1821050ead0426d0a466f71f5bac40a6d",
+  "nam_tre_do_tang": "566954e873eba16ee1d3af9e62458309e9dcba7aa6f515039a4fae5fc784b236",
+  "nam_trung_nien_toc_muoi_tieu_do_tang": "b41c763bcfc7eaa70ec74e1a13b9ceee1666a165be8bbfce5e152b73463ba15e",
+  "nu_trung_nien_do_tang": "6d8daed09bd5a953a5b832ef01162ce13d9b4b85c861ab4a4bc299f9f57e2eed",
+  "ong_lao_lang": "ea669df54d711452abc2b7802a54949e756ef2f6d34c7e3220ee5a219b06fedc",
+  "thanh_nien_lang": "024f1704982bb9b3575fc49ca217bfa22a6f3d571e2cc56b14a938c7ae4bc8d4",
+  "thay_cung_ong_gia": "58ef42d1808a35bc7e0f98533b27e60241be8456ab04e0e234ed5f1f326c4196",
+  "thieu_nien_lang": "a119910f92cafb4b6372ddf31f8be9e88c6367cf9ece3c66e177058d1b18f8cf",
+  "thieu_nu_lang": "9e8d594240392ce63b782bf1880ed07bb1cd9841cb7083f99df5e7122e2fe9f9"
+ }
+}
