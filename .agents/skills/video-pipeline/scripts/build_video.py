@@ -49,6 +49,9 @@ GSAP_SRC = "https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"
 MOUTH_PATTERN = ["half", "open", "half", "round", "open", "half"]
 
 
+from look_fx import LookFX, resolve_look  # noqa: E402
+
+
 def jload(p: Path) -> dict:
     return json.loads(p.read_text(encoding="utf-8-sig"))
 
@@ -113,6 +116,9 @@ class Stage:
         self.parallax = shot.get("parallax") or ("on" if shot.get("camera") in DEPTH_CAMERAS else "off")
         self.loc = ctx.loc_entry(shot["location"])
         self.n = 0
+        self.prop_state: dict[str, str] = {}
+        lk = resolve_look(shot, ctx.shotlist.get("look"))
+        self.fx = LookFX(self, lk) if lk else None
 
     def uid(self, kind: str) -> str:
         self.n += 1
@@ -125,6 +131,8 @@ class Stage:
         raw = svg
         svg, self.light_id = tag_with_attr(svg, "data-light", f"{self.sid}-light", self.shot["light"])
         self.light_ids = [self.light_id]
+        if self.fx and self.fx.depth_css(self.light_id):
+            svg = svg.replace("</svg>", f"<style>{self.fx.depth_css(self.light_id)}</style></svg>", 1)
         if self.parallax == "front":  # lớp gần vẽ SAU nhân vật để che nhân vật (bản thứ hai chỉ hiện .layer-near)
             fid = f"{self.sid}-fglight"
             fsvg = prefix_ids(raw, f"{self.sid}-fg-")
@@ -164,8 +172,9 @@ class Stage:
         # đạo cụ được trao tay/cầm phải nằm TRÊN nhân vật (không bị thân người che khi bay theo tay)
         carried = any(isinstance(bb.get("hand_over"), dict) and bb["hand_over"].get("prop") == key for bb in self.shot.get("beats", []))
         self.parts.append((1e9 if carried else y, 0, place_svg(svg, x - w * k / 2, y - h * k, w * k, h * k, f"{pid}-pos")))
-        self.props[key] = {"x": x, "y": y, "k": k, "x0": x - w * k / 2, "y0": y - h * k, "w": w, "h": h, "slots": e.get("slots", {}), "grip": e.get("grip") or {}}
+        self.props[key] = {"x": x, "y": y, "k": k, "x0": x - w * k / 2, "y0": y - h * k, "w": w, "h": h, "slots": e.get("slots", {}), "grip": e.get("grip") or {}, "lib": bp["lib"]}
         self.prop_ids[key] = tid
+        self.prop_state[key] = spec["state"]
 
     def add_char(self, spec: dict) -> None:
         cid = spec["id"]
@@ -183,7 +192,13 @@ class Stage:
             if spec.get(a):
                 tag = set_attr_on_tag(tag, f"data-{a}", spec[a])
         svg = svg[: m.start()] + tag + svg[m.end():]
-        self.parts.append((st["y"], 1, place_svg(svg, st["x"] - 260 * s, st["y"] - 580 * s, 520 * s, 600 * s, f'{self.sid}-{cid}-pos')))
+        csvg = place_svg(svg, st["x"] - 260 * s, st["y"] - 580 * s, 520 * s, 600 * s, f'{self.sid}-{cid}-pos')
+        if self.fx:
+            gnd = self.fx.ground_part(st["x"], st["y"], s)
+            if gnd:
+                self.parts.append((st["y"] - 0.1, 0, gnd))
+            csvg = self.fx.wrap_char(cid, st["x"], csvg)
+        self.parts.append((st["y"], 1, csvg))
         self.chars[cid] = {"x": st["x"], "y": st["y"], "s": s, "mouth": bool(spec.get("mouth")), "id": f"{self.sid}-{cid}"}
 
     def hand_pos(self, cid: str, side: str) -> tuple[float, float]:
@@ -506,8 +521,11 @@ class Stage:
         self.parts.sort(key=lambda p: (p[0], p[1]))
         v0, _ = self.camera()
         body = "".join(p[2] for p in self.parts)
+        fx_defs = fx_over = fx_fin = ""
+        if self.fx:
+            fx_defs, fx_over, fx_fin = self.fx.defs(), self.fx.overlay(), self.fx.finish()
         return (f'<svg id="{self.sid}-stage" xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
-                f'viewBox="{v0}" data-layout-allow-overflow>{self.scene_svg}{body}{self.fg_svg}</svg>')
+                f'viewBox="{v0}" data-layout-allow-overflow>{fx_defs}{self.scene_svg}{body}{self.fg_svg}{fx_over}{fx_fin}</svg>')
 
 
 class Ctx:
@@ -751,7 +769,10 @@ def shot_html(st: Stage, dur: float, abs0: float, ctx: Ctx, pal_css: str) -> str
         st.add_prop(p)
     for c in st.shot.get("characters", []):
         st.add_char(c)
+    markup = st.svg()   # trước build_shot_js: LookFX sinh thêm dòng GSAP khi dựng lớp phủ
     body_js = build_shot_js(st, dur, abs0, ctx)
+    if st.fx:
+        body_js += "\n    " + "\n    ".join(st.fx.js + st.fx.grain_js(dur))
     return f"""<template>
   <style>
     {pal_css}
@@ -759,7 +780,7 @@ def shot_html(st: Stage, dur: float, abs0: float, ctx: Ctx, pal_css: str) -> str
     #root > svg {{ display: block; }}
   </style>
   <div id="root" data-composition-id="{st.sid}" data-width="{W}" data-height="{H}" data-layout-allow-overflow>
-    {st.svg()}
+    {markup}
   </div>
   <script>
     const tl = gsap.timeline({{ paused: true }});
